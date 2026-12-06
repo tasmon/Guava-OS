@@ -1,0 +1,12 @@
+[Default Applications]
+inode/directory=org.kde.dolphin.desktop
+text/html=guava-browser.desktop
+x-scheme-handler/http=guava-browser.desktop
+x-scheme-handler/https=guava-browser.desktop
+x-scheme-handler/about=guava-browser.desktop
+x-scheme-handler/unknown=guava-browser.desktop
+application/xhtml+xml=guava-browser.desktop
+application/pdf=guava-browser.desktop
+application/zip=xarchiver.desktop
+application/x-7z-compressed=xarchiver.desktop
+application/x-tar=xarchiver.desktop

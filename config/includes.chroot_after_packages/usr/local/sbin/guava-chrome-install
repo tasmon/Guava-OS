@@ -1,0 +1,41 @@
+#!/bin/sh
+# Installs Google Chrome from Google once the computer is online. Run by guava-chrome-install.service.
+URL=https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+LOG=/var/log/guava-chrome-install.log
+exec >>$LOG 2>&1
+echo "== $(date) =="
+
+if dpkg-query -W -f='${Status}' google-chrome-stable 2>/dev/null | grep -q 'install ok installed'; then
+  exit 0
+fi
+
+# Wait up to 30 minutes for a working internet connection.
+n=0
+until curl -fsI --max-time 8 https://dl.google.com >/dev/null; do
+  n=$((n + 1))
+  [ $n -ge 180 ] && { echo 'No internet yet, will retry.'; exit 1; }
+  sleep 10
+done
+
+TMP=$(mktemp -d /var/tmp/guava-chrome.XXXXXX)
+chmod 755 $TMP
+if ! curl -fL --retry 3 -o $TMP/chrome.deb $URL; then
+  echo 'Download failed.'
+  rm -rf $TMP
+  exit 1
+fi
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq || true
+if ! apt-get install -y $TMP/chrome.deb; then
+  echo 'Install failed.'
+  rm -rf $TMP
+  exit 1
+fi
+rm -rf $TMP
+echo 'Google Chrome installed.'
+
+# Extra hardware firmware (installed systems only - a live session keeps everything in RAM).
+if ! grep -q 'boot=live' /proc/cmdline; then
+  apt-get install -y --no-install-recommends firmware-linux firmware-misc-nonfree firmware-amd-graphics firmware-intel-graphics firmware-realtek firmware-iwlwifi firmware-atheros firmware-brcm80211 || true
+fi

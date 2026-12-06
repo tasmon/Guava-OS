@@ -1,0 +1,58 @@
+/* Guava OS - top bar styled like elementary's Wingpanel */
+.xfce4-panel.background,
+#XfcePanelWindow {
+  background-color: rgba(20, 20, 26, 0.80);
+  background-image: none;
+  color: #f4f4f4;
+  border: none;
+  box-shadow: none;
+}
+.xfce4-panel button,
+.xfce4-panel button label,
+.xfce4-panel label {
+  color: #f4f4f4;
+  background-image: none;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  text-shadow: none;
+  font-weight: 600;
+}
+.xfce4-panel button {
+  padding: 0 10px;
+  margin: 3px 1px;
+  border-radius: 6px;
+  min-height: 0;
+}
+.xfce4-panel button:hover,
+.xfce4-panel button:checked {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+.xfce4-panel image,
+.xfce4-panel button image {
+  color: #f4f4f4;
+  -gtk-icon-style: symbolic;
+}
+
+/* Menus and popups opened from the panel keep normal (dark-on-light) text */
+.xfce4-panel menu,
+.xfce4-panel menu menuitem,
+.xfce4-panel menu menuitem label,
+.xfce4-panel menu label,
+.xfce4-panel menu image,
+menu menuitem label {
+  color: #2b2b2b;
+  font-weight: normal;
+  text-shadow: none;
+}
+.xfce4-panel menu menuitem:disabled label,
+.xfce4-panel menu menuitem:disabled {
+  color: #8c8c8c;
+}
+.xfce4-panel menu menuitem:hover,
+.xfce4-panel menu menuitem:hover label {
+  color: #ffffff;
+}
+popover label, popover button label, tooltip label {
+  color: inherit;
+}

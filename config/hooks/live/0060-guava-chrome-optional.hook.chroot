@@ -1,0 +1,16 @@
+#!/bin/sh
+# Optional: bake Google Chrome into the ISO. Only runs when the image was built with
+#   GUAVA_BUNDLE_CHROME=1 ./build.sh
+# By default Chrome is NOT bundled (Google's terms do not allow public redistribution);
+# it is downloaded from Google on the user's own computer instead.
+set -e
+
+[ -f /etc/guava-bundle-chrome ] || exit 0
+rm -f /etc/guava-bundle-chrome
+
+echo 'Guava OS: bundling Google Chrome (private build)...'
+curl -fL --retry 5 --retry-delay 5 -o /var/tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+chmod 644 /var/tmp/chrome.deb
+DEBIAN_FRONTEND=noninteractive apt-get install -y /var/tmp/chrome.deb
+rm -f /var/tmp/chrome.deb
+apt-get clean

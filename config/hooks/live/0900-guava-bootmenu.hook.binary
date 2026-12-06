@@ -1,0 +1,115 @@
+#!/bin/sh
+# Guava OS - replaces the stock boot menus (BIOS and UEFI) with Guava-branded ones.
+# Runs in the live-build work directory after the bootloaders are staged.
+# Written defensively: if anything is unexpected it prints a warning and leaves the stock menus alone.
+
+echo "Guava OS: boot menu step (working directory: $(pwd))"
+# Locate the live-build project directory: hooks may start in the project root or inside binary/.
+ROOT=
+for d in . .. ../..; do
+  if [ -d "$d/binary/live" ] || [ -d "$d/binary/boot" ] || [ -d "$d/binary/isolinux" ]; then ROOT=$d; break; fi
+done
+if [ -z "$ROOT" ]; then
+  echo "W: could not find the binary/ directory (working directory: $(pwd)); skipping." >&2
+  ls -la 2>&1 | head -20 >&2
+  exit 0
+fi
+cd "$ROOT" || exit 0
+echo "Guava OS: using project directory $(pwd)"
+ls binary 2>&1 | tr '\n' ' '; echo
+ls binary/live 2>&1 | tr '\n' ' '; echo
+
+V=$(cat VERSION 2>/dev/null || echo alpha)
+APPEND='boot=live components quiet splash loglevel=3 vt.global_cursor_default=0 systemd.show_status=false username=guava user-fullname=Guava hostname=guava-os locales=en_US.UTF-8 keyboard-layouts=us'
+
+K=$(find binary/live -maxdepth 1 \( -name 'vmlinuz*' \) 2>/dev/null | sort | tail -n1 | sed 's|.*/||')
+I=$(find binary/live -maxdepth 1 \( -name 'initrd*' \) 2>/dev/null | sort | tail -n1 | sed 's|.*/||')
+if [ -z "$K" ] || [ -z "$I" ]; then
+  echo 'WARNING: kernel or initrd not found in binary/live - boot menus left unchanged.' >&2
+  exit 0
+fi
+echo "Guava OS: kernel=$K initrd=$I"
+
+SVG=config/includes.chroot_after_packages/usr/share/guava/boot-splash.svg
+if command -v rsvg-convert >/dev/null 2>&1 && [ -f "$SVG" ]; then
+  mkdir -p binary/isolinux binary/boot/grub
+  rsvg-convert -w 640 -h 480 "$SVG" -o binary/isolinux/splash.png 2>/dev/null || echo 'W: isolinux splash not created' >&2
+  rsvg-convert -w 1024 -h 768 "$SVG" -o binary/boot/grub/splash.png 2>/dev/null || echo 'W: grub splash not created' >&2
+else
+  echo 'W: rsvg-convert or splash svg missing - boot menu background skipped' >&2
+fi
+
+# ---- UEFI / GRUB ----
+if [ -d binary/boot/grub ]; then
+  cat > binary/boot/grub/grub.cfg <<EOF
+set default=0
+set timeout=4
+set menu_color_normal=white/black
+set menu_color_highlight=white/magenta
+
+if loadfont unicode ; then
+  set gfxmode=auto
+  insmod all_video
+  insmod gfxterm
+  terminal_output gfxterm
+fi
+if [ -f /boot/grub/splash.png ]; then
+  insmod png
+  background_image /boot/grub/splash.png
+fi
+
+menuentry 'Guava OS $V' {
+  linux /live/$K $APPEND
+  initrd /live/$I
+}
+menuentry 'Guava OS $V (safe graphics)' {
+  linux /live/$K $APPEND nomodeset
+  initrd /live/$I
+}
+menuentry 'Guava OS $V (failsafe)' {
+  linux /live/$K $APPEND noapic noapm nodma nomce nolapic nosmp vga=normal nomodeset
+  initrd /live/$I
+}
+EOF
+  echo 'Guava OS: GRUB menu written.'
+else
+  echo 'W: binary/boot/grub not found - GRUB menu left unchanged.' >&2
+fi
+
+# ---- BIOS / syslinux ----
+if [ -d binary/isolinux ]; then
+  UI=menu.c32
+  [ -f binary/isolinux/vesamenu.c32 ] && UI=vesamenu.c32
+  cat > binary/isolinux/isolinux.cfg <<EOF
+UI $UI
+DEFAULT guava
+PROMPT 0
+TIMEOUT 40
+MENU TITLE Guava OS $V
+MENU BACKGROUND splash.png
+MENU COLOR border 0 #00000000 #00000000 none
+MENU COLOR title 1;37;40 #ffffffff #00000000 none
+MENU COLOR sel 7;37;40 #ffffffff #ffd6336c all
+MENU COLOR unsel 37;40 #ffe6e0f0 #00000000 none
+MENU COLOR tabmsg 37;40 #ffb8a8d0 #00000000 none
+
+LABEL guava
+  MENU LABEL Guava OS $V
+  KERNEL /live/$K
+  APPEND initrd=/live/$I $APPEND
+
+LABEL safe
+  MENU LABEL Guava OS $V (safe graphics)
+  KERNEL /live/$K
+  APPEND initrd=/live/$I $APPEND nomodeset
+
+LABEL failsafe
+  MENU LABEL Guava OS $V (failsafe)
+  KERNEL /live/$K
+  APPEND initrd=/live/$I $APPEND noapic noapm nodma nomce nolapic nosmp vga=normal nomodeset
+EOF
+  echo 'Guava OS: syslinux menu written.'
+else
+  echo 'W: binary/isolinux not found - BIOS menu left unchanged.' >&2
+fi
+exit 0

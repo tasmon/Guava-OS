@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Guava OS
+Description=Guava OS boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/guava
+ScriptFile=/usr/share/plymouth/themes/guava/guava.script

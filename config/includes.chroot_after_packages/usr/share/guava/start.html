@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guava OS - Start</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#f4eefc;background:radial-gradient(1200px 700px at 15% 10%,rgba(255,93,143,.35),transparent 60%),radial-gradient(1100px 700px at 90% 100%,rgba(125,220,111,.28),transparent 60%),#150f26}
+main{flex:1;width:100%;max-width:860px;padding:12vh 24px 24px;text-align:center}
+.clock{font-size:64px;font-weight:300;letter-spacing:-1px}
+.date{opacity:.7;margin-top:2px}
+form{margin:36px auto 34px;max-width:620px}
+input{width:100%;padding:16px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;font-size:17px;outline:none}
+input:focus{border-color:#ff7fa0;background:rgba(255,255,255,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.grid a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border-radius:18px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;font-size:14px;transition:.15s}
+.grid a:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.grid b{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-size:20px;background:linear-gradient(135deg,#ff7fa0,#9be564);color:#1a1030}
+footer{width:100%;padding:18px;text-align:center;font-size:13px;opacity:.8;border-top:1px solid rgba(255,255,255,.1)}
+footer a{color:#ffb3c6;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="clock" id="t"></div>
+  <div class="date" id="d"></div>
+  <form action="https://www.google.com/search" method="get">
+    <input name="q" placeholder="Search Google" autofocus autocomplete="off">
+  </form>
+  <div class="grid">
+    <a href="https://chromewebstore.google.com"><b>W</b>Web Store</a>
+    <a href="https://mail.google.com"><b>M</b>Gmail</a>
+    <a href="https://www.youtube.com"><b>Y</b>YouTube</a>
+    <a href="https://maps.google.com"><b>G</b>Maps</a>
+    <a href="https://drive.google.com"><b>D</b>Drive</a>
+    <a href="https://flathub.org"><b>F</b>Flathub</a>
+    <a href="https://github.com"><b>H</b>GitHub</a>
+    <a href="https://linkcore.xyz"><b>L</b>LinkCore</a>
+  </div>
+</main>
+<footer>
+  Support: <a href="mailto:info@linkcore.xyz">info@linkcore.xyz</a> &middot;
+  <a href="https://linkcore.xyz">linkcore.xyz</a> &middot;
+  Guava OS <strong>alpha</strong>, created by Tasmon Islam
+</footer>
+<script>
+function tick(){var n=new Date();
+document.getElementById('t').textContent=n.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+document.getElementById('d').textContent=n.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});}
+tick();setInterval(tick,15000);
+</script>
+</body>
+</html>
