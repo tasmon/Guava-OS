@@ -211,29 +211,40 @@ apt-get clean || true
 echo 'QT_QPA_PLATFORMTHEME=gtk3' >> /etc/environment
 
 # ---- Hide Thunar from the menus (kept only for drive handling) ----
+# (written with if/fi so a missing file can never abort the hook under 'set -e')
 for f in /usr/share/applications/thunar.desktop /usr/share/applications/thunar-settings.desktop /usr/share/applications/thunar-bulk-rename.desktop; do
-  [ -f "$f" ] && sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' "$f"
+  if [ -f "$f" ]; then
+    sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' "$f" || true
+  fi
 done
 
 # ---- Remove Debian-branded installer launchers ----
 find /usr/share/applications /etc/skel /etc/xdg /usr/share/calamares /etc/calamares -type f \( -iname '*debian*.desktop' -o -iname 'calamares*.desktop' \) -delete 2>/dev/null || true
 
 # ---- Calamares installer branding ----
-BD=$(find /etc/calamares /usr/share/calamares -name branding.desc 2>/dev/null | head -n1)
+BD=$(find /etc/calamares /usr/share/calamares -name branding.desc 2>/dev/null | head -n1 || true)
 if [ -n "$BD" ]; then
   SRC=$(dirname "$BD")
   DST=$(dirname "$SRC")/guava
   rm -rf "$DST"
-  cp -a "$SRC" "$DST"
+  cp -a "$SRC" "$DST" || true
   D="$DST/branding.desc"
-  sed -i -e 's/Debian GNU\/Linux/Guava OS/g' -e 's/Debian/Guava OS/g' "$D"
-  sed -i -E 's#^componentName:.*#componentName:  guava#' "$D"
-  sed -i -E 's#^( *productUrl:).*#\1 https://linkcore.xyz#; s#^( *supportUrl:).*#\1 mailto:info@linkcore.xyz#; s#^( *knownIssuesUrl:).*#\1 https://github.com/tasmon/Guava-OS/issues#; s#^( *releaseNotesUrl:).*#\1 https://github.com/tasmon/Guava-OS/releases#' "$D"
-  for img in $(grep -oE '"[^"]+\.png"' "$D" | tr -d '"' | sort -u); do
-    case "$img" in slide*|*slideshow*) continue;; esac
-    cp /usr/share/guava/logo-256.png "$DST/$img" 2>/dev/null || true
-  done
+  if [ -f "$D" ]; then
+    sed -i -e 's/Debian GNU\/Linux/Guava OS/g' -e 's/Debian/Guava OS/g' "$D" || true
+    sed -i -E 's#^componentName:.*#componentName:  guava#' "$D" || true
+    sed -i -E 's#^( *productUrl:).*#\1 https://linkcore.xyz#; s#^( *supportUrl:).*#\1 mailto:info@linkcore.xyz#; s#^( *knownIssuesUrl:).*#\1 https://github.com/tasmon/Guava-OS/issues#; s#^( *releaseNotesUrl:).*#\1 https://github.com/tasmon/Guava-OS/releases#' "$D" || true
+    for img in $(grep -oE '"[^"]+\.png"' "$D" | tr -d '"' | sort -u); do
+      case "$img" in
+        slide*|*slideshow*) ;;
+        *) cp /usr/share/guava/logo-256.png "$DST/$img" 2>/dev/null || true ;;
+      esac
+    done
+  fi
   for sc in /etc/calamares/settings.conf /usr/share/calamares/settings.conf; do
-    [ -f "$sc" ] && sed -i -E 's#^branding:.*#branding: guava#' "$sc"
+    if [ -f "$sc" ]; then
+      sed -i -E 's#^branding:.*#branding: guava#' "$sc" || true
+    fi
   done
 fi
+
+exit 0

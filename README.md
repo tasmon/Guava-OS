@@ -8,6 +8,22 @@
 
 [Download](https://github.com/tasmon/Guava-OS/releases/latest) &nbsp;|&nbsp; [Report a problem](https://github.com/tasmon/Guava-OS/issues) &nbsp;|&nbsp; info@linkcore.xyz
 
+<p>
+<a href="https://github.com/tasmon/Guava-OS/releases"><img src="https://img.shields.io/github/v/release/tasmon/Guava-OS?include_prereleases&label=release&color=ff4f7b" alt="Latest release"></a>
+<a href="https://github.com/tasmon/Guava-OS/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/tasmon/Guava-OS/build.yml?label=ISO%20build" alt="ISO build status"></a>
+<a href="https://github.com/tasmon/Guava-OS/releases"><img src="https://img.shields.io/github/downloads/tasmon/Guava-OS/total?color=2fbf71" alt="Downloads"></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/tasmon/Guava-OS?color=blue" alt="MIT licence"></a>
+<img src="https://img.shields.io/badge/status-alpha-orange" alt="Alpha">
+</p>
+<p>
+<img src="https://img.shields.io/badge/base-Debian%2013-A81D33?logo=debian&logoColor=white" alt="Debian 13">
+<img src="https://img.shields.io/badge/kernel-Linux%206.12%20LTS-FCC624?logo=linux&logoColor=black" alt="Linux 6.12 LTS">
+<img src="https://img.shields.io/badge/arch-x86__64-5b6cff" alt="x86_64">
+<img src="https://img.shields.io/badge/Secure%20Boot-supported-2fbf71" alt="Secure Boot">
+<img src="https://img.shields.io/badge/CPU-Core%202%20Duo%20and%20newer-ff4f7b" alt="Core 2 Duo and newer">
+<img src="https://img.shields.io/badge/build%20on-Windows%20%7C%20Linux%20%7C%20GitHub-0078D6?logo=windows&logoColor=white" alt="Build on Windows, Linux or GitHub">
+</p>
+
 </div>
 
 > **Status: early alpha (0.2.0-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
@@ -31,7 +47,7 @@
 13. [Troubleshooting](#troubleshooting)
 14. [FAQ](#faq)
 15. [Known limitations](#known-limitations)
-16. [Build it yourself](#build-it-yourself)
+16. [Build it yourself](#build-it-yourself) (Windows, Linux or GitHub)
 17. [Project layout and customising](#project-layout-and-customising)
 18. [Licences and trademarks](#licences-and-trademarks)
 
@@ -263,11 +279,38 @@ If the installer fails, please open an issue with the message you saw. The live 
 
 ## Build it yourself
 
-Guava OS is built with Debian's `live-build` and fully scripted.
+Guava OS is built with Debian's `live-build` and fully scripted. You can build the ISO yourself in three ways. A build takes roughly 30-90 minutes.
 
-**On GitHub (automatic):** every push to `main` runs the *Build Guava OS ISO* workflow and publishes the ISO to Releases (see `.github/workflows/build.yml`). You can also start it from the *Actions* tab > *Run workflow*.
+### Build on Windows (PowerShell)
 
-**On your own computer:** you need Debian 13 (a real install, a VM, or a `debian:trixie` container run with `--privileged`), root access, about 20 GB free disk space and an internet connection (the theme and icons are fetched from GitHub during the build).
+No GitHub download and no Linux knowledge needed. The builder runs a real Debian inside Windows (WSL 2) and copies the finished ISO to a normal Windows folder.
+
+1. Download or clone this repository and extract it to a normal folder, for example `C:\Users\you\Guava-OS` (not inside a zip file).
+2. Double-click **`build-iso-windows.cmd`**, or open PowerShell in that folder and run:
+
+   ```powershell
+   .\build-iso-windows.ps1
+   ```
+
+3. Wait. The first run installs Debian for WSL if you do not have it (one-time download; Windows may ask you to restart, then run the script again).
+4. The ISO and its checksum appear in the `out` folder next to the script, and the folder opens automatically. Write the ISO to a USB stick with Rufus (DD Image mode) or balenaEtcher.
+
+| Option | What it does |
+|---|---|
+| `-OutDir D:\GuavaISO` | Put the ISO in another folder |
+| `-Docker` | Build with Docker Desktop instead of WSL |
+| `-CleanBuildDir` | Delete the temporary Linux build files afterwards to free disk space |
+| `-BundleChrome` | Private builds only: put Google Chrome inside the ISO (do not share that ISO) |
+
+Needs Windows 10 (version 2004 or later) or Windows 11, about 25 GB of free disk space and 8 GB of RAM (6 GB works if you close other programs). If PowerShell says scripts are disabled, use the `.cmd` file, which takes care of that.
+
+### Build on GitHub (automatic)
+
+Every push to `main` runs the *Build Guava OS ISO* workflow and publishes the ISO to Releases (see `.github/workflows/build.yml`). You can also start it from the *Actions* tab > *Run workflow*.
+
+### Build on Linux
+
+You need Debian 13 (a real install, a VM, or a `debian:trixie` container run with `--privileged`), root access, about 20 GB free disk space and an internet connection (the theme and icons are fetched from GitHub during the build).
 
 ```
 sudo apt update
@@ -279,14 +322,15 @@ cd Guava-OS
 sudo ./build.sh
 ```
 
-The finished ISO and its checksum land in `out/`. A build takes roughly 30-60 minutes. In `build.log`, look for `Secure Boot support enabled`, `boot menus written` and the `Package list: N kept, M skipped` line.
+The finished ISO and its checksum land in `out/`. In `build.log`, look for `Secure Boot support enabled`, `boot menus written` and the `Package list: N kept, M skipped` line.
 
 **Private build with Chrome inside:** `GUAVA_BUNDLE_CHROME=1 sudo -E ./build.sh`. Use only for your own machines; do not publish that ISO.
 
 ## Project layout and customising
 
 ```
-build.sh                         one-command build
+build.sh                         one-command build (Linux)
+build-iso-windows.ps1 / .cmd     one-command build on Windows (WSL 2 or Docker)
 VERSION                          release version
 packages.txt                     every package in the image (edit this to add or remove software)
 auto/config                      live-build settings (kernel, bootloader, compression)
