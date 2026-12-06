@@ -1,0 +1,97 @@
+name: Build Guava OS ISO
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guava-os-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build live ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - name: Install build tools
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends python3 python3-numpy python3-scipy python3-pil python3-cairosvg fonts-inter fonts-dejavu-core apt-utils live-build debootstrap squashfs-tools xorriso mtools dosfstools syslinux syslinux-common isolinux grub-pc-bin grub-efi-amd64-bin grub-common librsvg2-bin git curl ca-certificates xz-utils coreutils gnupg debian-archive-keyring
+
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Build ISO
+        run: bash build.sh
+
+      - name: Prepare release files
+        id: pkg
+        run: |
+          VERSION=$(tr -d '[:space:]' < VERSION)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          cd out
+          ISO=guava-os-$VERSION-amd64.iso
+          SIZE=$(stat -c %s $ISO)
+          SPLIT=no
+          if [ "$SIZE" -gt 2147000000 ]; then
+            split -d -b 1900M $ISO $ISO.part
+            sha256sum $ISO.part* >> SHA256SUMS
+            rm $ISO
+            SPLIT=yes
+          fi
+          {
+            echo "## Guava OS $VERSION (early alpha - expect rough edges)"
+            echo
+            echo "Live ISO for 64-bit PCs (Intel Core 2 Duo and newer). Boot it from a USB stick - nothing is installed until you choose to."
+            echo
+            echo "**Login:** automatic. If asked, username guava and password live."
+            echo
+            echo "**Verify:** run sha256sum -c SHA256SUMS (Linux), shasum -a 256 (macOS) or Get-FileHash (Windows)."
+            echo
+            echo "**Secure Boot:** supported (Debian-signed shim and GRUB). If your firmware refuses to boot, see the README."
+            if [ "$SPLIT" = yes ]; then
+              echo
+              echo "**This release is split into parts** (GitHub limits files to 2 GiB). Download all .part files, then join them:"
+              echo
+              echo "Linux/macOS: cat $ISO.part* > $ISO"
+              echo "Windows (cmd): copy /b $ISO.part00 + $ISO.part01 $ISO"
+            fi
+            echo
+            echo "Full guide: https://github.com/tasmon/Guava-OS#readme"
+            echo
+            echo "Support: info@linkcore.xyz - https://linkcore.xyz - Created by Tasmon Islam"
+          } > RELEASE_NOTES.md
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.pkg.outputs.version }}
+          name: Guava OS ${{ steps.pkg.outputs.version }}
+          prerelease: true
+          body_path: out/RELEASE_NOTES.md
+          target_commitish: ${{ github.sha }}
+          fail_on_unmatched_files: true
+          files: |
+            out/guava-os-*
+            out/SHA256SUMS
+
+      - name: Keep build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
