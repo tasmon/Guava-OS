@@ -10,9 +10,6 @@
 
 <p>
 <a href="https://github.com/tasmon/Guava-OS/releases"><img src="https://img.shields.io/github/v/release/tasmon/Guava-OS?include_prereleases&label=release&color=ff4f7b" alt="Latest release"></a>
-<a href="https://github.com/tasmon/Guava-OS/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/tasmon/Guava-OS/build.yml?label=ISO%20build" alt="ISO build status"></a>
-<a href="https://github.com/tasmon/Guava-OS/releases"><img src="https://img.shields.io/github/downloads/tasmon/Guava-OS/total?color=2fbf71" alt="Downloads"></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/tasmon/Guava-OS?color=blue" alt="MIT licence"></a>
 <img src="https://img.shields.io/badge/status-alpha-orange" alt="Alpha">
 </p>
 <p>
