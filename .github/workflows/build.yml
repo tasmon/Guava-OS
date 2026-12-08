@@ -20,6 +20,8 @@ jobs:
   build:
     name: Build live ISO
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     timeout-minutes: 180
     container:
       image: debian:trixie
@@ -87,6 +89,25 @@ jobs:
           files: |
             out/guava-os-*
             out/SHA256SUMS
+
+      - name: Explain a failed release
+        if: failure() && steps.pkg.outcome == 'success'
+        run: |
+          {
+            echo '### The ISO was built, but publishing the release failed'
+            echo
+            echo 'Open **Settings > Actions > General > Workflow permissions**, choose **Read and write permissions**, save, then press **Re-run all jobs**.'
+            echo 'The finished ISO is also attached to this run as the **guava-os-iso** artifact (kept for 3 days), so you can still download it.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the ISO when publishing failed
+        if: failure() && steps.pkg.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: guava-os-iso
+          path: out/
+          compression-level: 0
+          retention-days: 3
 
       - name: Keep build log
         if: always()
