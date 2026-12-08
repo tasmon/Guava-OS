@@ -1,11 +1,12 @@
 name: Build Guava OS ISO
 
 on:
+  # The ISO is built only when you change the VERSION file (bump it to release),
+  # or when you press "Run workflow" in the Actions tab.
   push:
     branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'LICENSE'
+    paths:
+      - 'VERSION'
   workflow_dispatch:
 
 permissions:
@@ -31,7 +32,7 @@ jobs:
           apt-get install -y --no-install-recommends python3 python3-numpy python3-scipy python3-pil python3-cairosvg fonts-inter fonts-dejavu-core apt-utils live-build debootstrap squashfs-tools xorriso mtools dosfstools syslinux syslinux-common isolinux grub-pc-bin grub-efi-amd64-bin grub-common librsvg2-bin git curl ca-certificates xz-utils coreutils gnupg debian-archive-keyring
 
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Build ISO
         run: bash build.sh
@@ -75,7 +76,7 @@ jobs:
           } > RELEASE_NOTES.md
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.pkg.outputs.version }}
           name: Guava OS ${{ steps.pkg.outputs.version }}
@@ -89,7 +90,7 @@ jobs:
 
       - name: Keep build log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-log
           path: build.log
