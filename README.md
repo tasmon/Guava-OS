@@ -23,7 +23,7 @@
 
 </div>
 
-> **Status: early alpha (0.2.0-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
+> **Status: early alpha (0.3.0-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
 
 ---
 
@@ -77,8 +77,8 @@ The ISO is deliberately small. It contains only what is needed to boot, get onli
 2. Download `guava-os-<version>-amd64.iso` and `SHA256SUMS`.
    *If the ISO is shown as several `.part` files, download them all and join them: Linux/macOS `cat guava-os-*.iso.part* > guava-os.iso`, Windows `copy /b file.part00 + file.part01 guava-os.iso`.*
 3. Check the download is intact:
-   - **Windows (PowerShell):** `Get-FileHash .\guava-os-0.2.0-alpha-amd64.iso -Algorithm SHA256`
-   - **macOS:** `shasum -a 256 guava-os-0.2.0-alpha-amd64.iso`
+   - **Windows (PowerShell):** `Get-FileHash .\guava-os-0.3.0-alpha-amd64.iso -Algorithm SHA256`
+   - **macOS:** `shasum -a 256 guava-os-0.3.0-alpha-amd64.iso`
    - **Linux:** `sha256sum -c SHA256SUMS`
 
    The result must match the value in `SHA256SUMS`.
@@ -109,7 +109,7 @@ Warning: this erases everything on the USB stick.
 - balenaEtcher, or in Terminal: `diskutil list`, then `diskutil unmountDisk /dev/diskN` and `sudo dd if=guava-os.iso of=/dev/rdiskN bs=4m` (replace N with your USB stick; double-check it!).
 
 **Linux**
-- `sudo dd if=guava-os-0.2.0-alpha-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync` (replace `sdX` with your stick, **not** a system disk), or use GNOME Disks > *Restore Disk Image*.
+- `sudo dd if=guava-os-0.3.0-alpha-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync` (replace `sdX` with your stick, **not** a system disk), or use GNOME Disks > *Restore Disk Image*.
 
 ## Start your computer from the USB stick
 
@@ -147,9 +147,10 @@ You are signed in automatically as **guava**. If a sign-in screen appears, the u
 
 **The desktop**
 - **Top bar:** *Applications* menu on the left (or press the Super key), the clock in the middle, and on the right the system tray (Wi-Fi, Bluetooth, volume, battery) and the power menu.
-- **Dock (bottom):** Web Browser, Files (Dolphin), Terminal, Text Editor, Get Apps, Settings. It hides when a window needs the space. Right-click an icon for options.
-- **Windows:** minimize, maximize and close buttons are at the top right of every window.
-- **Applications menu:** categories on the left. To switch between a list and an icon grid, open **Applications > Settings > Application Menu: List / Grid**.
+- **Dock (bottom):** Guava logo (opens the launcher), Web Browser, Files (Dolphin), Terminal, Text Editor, Get Apps, Settings. It hides when a window needs the space. Right-click an icon for options.
+- **Windows:** round minimize, maximize and close buttons are at the top right of every window; close turns red when you hover it.
+- **App launcher:** click **Applications** (top left) or press the **Super** key. A rounded card opens with a search box and a grid of app icons; type to find an app, press Enter to start it, press Esc or click outside to close.
+- **Settings:** the Settings app in the dock has a sidebar and cards: Wi-Fi (scan, connect, passwords), Bluetooth, Display (resolution, brightness, text size), Sound, Appearance (wallpapers, dock size), Keyboard, Mouse & Touchpad, Power, Date & Time and About.
 - **Welcome window:** shown at first sign-in with quick tips. Reopen it from *Applications > Welcome to Guava OS*.
 - **Desktop icons:** removable drives appear on the desktop; in the live session there is an **Install Guava OS** icon.
 
@@ -161,9 +162,10 @@ You are signed in automatically as **guava**. If a sign-in screen appears, the u
 
 | Keys | Action |
 |---|---|
-| Super | Open the Applications menu |
-| Super + E | Files |
+| Super | Open the app launcher |
+| Super + E | Files (Dolphin) |
 | Super + T | Terminal |
+| Super + S | Settings |
 | Alt + Tab | Switch windows |
 | Alt + F4 | Close window |
 | Print Screen | Take a screenshot |
@@ -181,7 +183,8 @@ To keep the ISO small, Guava OS only includes the essentials. Everything else is
 | Text editor | **Text Editor** (Mousepad) | |
 | Archives | **Archive Manager** | ZIP, 7z, TAR, GZ and more; right-click files in Files |
 | PDFs | **Web browser** | Opens PDFs; get a dedicated reader from *Get Apps* if you prefer |
-| Disks and settings | Settings, Screenshot tool | |
+| Settings | **Settings** | Wi-Fi, Bluetooth, display, sound, wallpapers, keyboard, power, date and time |
+| Screenshots | Screenshot tool | Print Screen |
 
 **Get more apps** (office suite, media players, photo editors, games, and so on):
 1. **Get Apps** (in the dock): the first time you click it, it offers to download the app store (about 150 MB). After that it opens a store with Flathub and Debian apps.
@@ -280,7 +283,7 @@ Guava OS is built with Debian's `live-build` and fully scripted. You can build t
 
 ### Build on GitHub (automatic)
 
-Every push to `main` runs the *Build Guava OS ISO* workflow and publishes the ISO to Releases (see `.github/workflows/build.yml`). You can also start it from the *Actions* tab > *Run workflow*.
+The *Build Guava OS ISO* workflow (`.github/workflows/build.yml`) builds the ISO and publishes it to Releases **only when you ask for it**: either change the `VERSION` file and push (for example `0.3.1-alpha`), or open the *Actions* tab > *Build Guava OS ISO* > *Run workflow*. Ordinary pushes (README edits and so on) do not start a build.
 
 ### Build on Linux
 
@@ -313,12 +316,13 @@ config/includes.chroot_after_packages/
   usr/share/guava/               start page, logo, boot-menu background
   usr/share/guava/skel-config/   default desktop settings for new users (panel, dock, theme, shortcuts)
   usr/share/plymouth/themes/guava/   boot screen theme
-  usr/local/bin/, usr/local/sbin/    Guava helper scripts
+  usr/share/guava/rofi/          app launcher theme
+  usr/local/bin/, usr/local/sbin/    Guava Settings, launcher and helper scripts
 tools/                           generators for wallpapers, window theme and boot images; package filter
 .github/workflows/build.yml      automatic ISO build and release
 ```
 
-Common tweaks: edit `packages.txt`; change panel and dock layout in `usr/share/guava/skel-config/`; make new wallpapers with `tools/make-wallpapers.py`; change the accent colour in `config/hooks/live/0040-guava-theme.hook.chroot` and the skel settings (pick another `io.elementary.stylesheet.<colour>`).
+Common tweaks: edit `packages.txt`; change panel and dock layout in `usr/share/guava/skel-config/`; edit the launcher look in `usr/share/guava/rofi/guava-launcher.rasi`; edit the Settings app in `usr/local/bin/guava-settings`; make new wallpapers with `tools/make-wallpapers.py`; change the accent colour in `config/hooks/live/0040-guava-theme.hook.chroot` and the skel settings (pick another `io.elementary.stylesheet.<colour>`).
 
 Contributions and bug reports are welcome through [Issues](https://github.com/tasmon/Guava-OS/issues).
 

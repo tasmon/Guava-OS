@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Apply input settings
+Exec=/usr/local/bin/guava-input-apply
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

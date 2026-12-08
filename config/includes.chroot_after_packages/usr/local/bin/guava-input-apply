@@ -1,0 +1,16 @@
+#!/bin/sh
+# Applies the mouse/touchpad choices saved by Guava Settings (run at every sign-in).
+CONF=$HOME/.config/guava/input.conf
+[ -f "$CONF" ] || exit 0
+command -v xinput >/dev/null 2>&1 || exit 0
+TAP=1; NATURAL=0; SPEED=0
+while IFS== read -r k v; do
+  case "$k" in tap) TAP=$v;; natural) NATURAL=$v;; speed) SPEED=$v;; esac
+done < "$CONF"
+for id in $(xinput list --id-only 2>/dev/null); do
+  props=$(xinput list-props "$id" 2>/dev/null) || continue
+  echo "$props" | grep -q 'libinput Tapping Enabled' && xinput set-prop "$id" 'libinput Tapping Enabled' "$TAP" 2>/dev/null
+  echo "$props" | grep -q 'libinput Natural Scrolling Enabled' && xinput set-prop "$id" 'libinput Natural Scrolling Enabled' "$NATURAL" 2>/dev/null
+  echo "$props" | grep -q 'libinput Accel Speed' && xinput set-prop "$id" 'libinput Accel Speed' "$SPEED" 2>/dev/null
+done
+exit 0

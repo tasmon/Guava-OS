@@ -10,10 +10,10 @@ from PIL import Image, ImageDraw, ImageChops
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'config/includes.chroot_after_packages/usr/share/themes/Guava/xfwm4'
 os.makedirs(OUT, exist_ok=True)
 
-TH = 34          # title bar height
+TH = 38          # title bar height
 R = 9            # top corner radius
 SS = 8           # supersampling factor
-BTN_W = 34       # button width
+BTN_W = 38       # button width
 
 def hexrgb(h):
     h = h.lstrip('#')
@@ -78,17 +78,19 @@ def glyph_button(kind, st, mode):
     d = ImageDraw.Draw(big)
     cx, cy = W * SS // 2, (H * SS) // 2
     rad = 12 * SS
+    # always-visible round button background (modern look), stronger on hover / press
     if mode == 'prelight':
-        fillc = (230, 70, 70, 255) if kind == 'close' else (0, 0, 0, 34)
-        d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=fillc)
+        fillc = (226, 62, 62, 255) if kind == 'close' else (0, 0, 0, 52)
     elif mode == 'pressed':
-        fillc = (190, 40, 40, 255) if kind == 'close' else (0, 0, 0, 70)
-        d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=fillc)
+        fillc = (184, 40, 40, 255) if kind == 'close' else (0, 0, 0, 86)
+    else:
+        fillc = (0, 0, 0, 20) if st == 'active' else (0, 0, 0, 10)
+    d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=fillc)
     col = hexrgb(c['glyph']) + (255,)
     if kind == 'close' and mode in ('prelight', 'pressed'):
         col = (255, 255, 255, 255)
-    s = int(4.6 * SS)
-    w = int(2.2 * SS)
+    s = int(4.2 * SS)
+    w = int(2.0 * SS)
     if kind == 'close':
         d.line((cx - s, cy - s, cx + s, cy + s), fill=col, width=w)
         d.line((cx - s, cy + s, cx + s, cy - s), fill=col, width=w)

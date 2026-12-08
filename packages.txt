@@ -62,13 +62,10 @@ xfce4-power-manager
 xfce4-power-manager-plugins
 xfce4-notifyd
 xfce4-terminal
-xfce4-whiskermenu-plugin
 xfce4-pulseaudio-plugin
 xfce4-screenshooter
 xfdesktop4
 xfwm4
-thunar
-thunar-volman
 xarchiver
 mousepad
 dolphin
@@ -79,6 +76,20 @@ bamfdaemon
 fonts-inter
 fonts-noto-core
 fonts-dejavu-core
+
+# --- Guava launcher and Settings app ---
+rofi
+python3-gi
+gir1.2-gtk-3.0
+librsvg2-common
+brightnessctl
+xinput
+x11-xkb-utils
+pulseaudio-utils
+
+# --- Password quality check used by the installer ---
+cracklib-runtime
+wamerican
 
 # --- Boot splash ---
 plymouth

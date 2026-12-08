@@ -94,7 +94,7 @@ zoom-enabled=true
 zoom-percent=125
 position='bottom'
 alignment='center'
-dock-items=['browser.dockitem', 'files.dockitem', 'terminal.dockitem', 'editor.dockitem', 'apps.dockitem', 'settings.dockitem']
+dock-items=['launcher.dockitem', 'browser.dockitem', 'files.dockitem', 'terminal.dockitem', 'editor.dockitem', 'apps.dockitem', 'settings.dockitem']
 EOF
 # Drop the override if this Plank build rejects any key, so schema compilation can never break.
 if ! glib-compile-schemas --strict --dry-run /usr/share/glib-2.0/schemas; then
@@ -103,7 +103,7 @@ fi
 glib-compile-schemas /usr/share/glib-2.0/schemas
 
 # ---- Browser launcher (Google Chrome, set up automatically) ----
-chmod +x /usr/local/bin/guava-about /usr/local/bin/guava-welcome /usr/local/bin/guava-browser /usr/local/bin/guava-get-apps /usr/local/bin/guava-wifi-help /usr/local/bin/guava-menu-style /usr/local/sbin/guava-chrome-install /usr/local/sbin/guava-live-autologin
+chmod +x /usr/local/bin/guava-about /usr/local/bin/guava-welcome /usr/local/bin/guava-browser /usr/local/bin/guava-get-apps /usr/local/bin/guava-wifi-help /usr/local/bin/guava-launcher /usr/local/bin/guava-settings /usr/local/bin/guava-input-apply /usr/local/sbin/guava-chrome-install /usr/local/sbin/guava-live-autologin
 update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/local/bin/guava-browser 300 || true
 update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/local/bin/guava-browser 300 || true
 systemctl enable guava-chrome-install.service
@@ -124,14 +124,25 @@ MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme
 NoDisplay=true
 EOF
 
-cat > /usr/share/applications/guava-menu-style.desktop <<'EOF'
+cat > /usr/share/applications/guava-settings.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=Application Menu: List / Grid
-Comment=Switch the Applications menu between a list and an icon grid
-Exec=/usr/local/bin/guava-menu-style
-Icon=view-grid
-Categories=Settings;
+Name=Settings
+Comment=Wi-Fi, display, sound, appearance and more
+Exec=/usr/local/bin/guava-settings
+Icon=preferences-system
+Categories=System;
+Keywords=settings;wifi;bluetooth;display;sound;wallpaper;keyboard;
+EOF
+
+cat > /usr/share/applications/guava-launcher.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Apps
+Comment=Open the app launcher
+Exec=/usr/local/bin/guava-launcher
+Icon=guava-os
+NoDisplay=true
 EOF
 
 cat > /usr/share/applications/guava-get-apps.desktop <<'EOF'
@@ -210,13 +221,16 @@ apt-get clean || true
 # ---- Qt apps (Dolphin) follow the desktop theme ----
 echo 'QT_QPA_PLATFORMTHEME=gtk3' >> /etc/environment
 
-# ---- Hide Thunar from the menus (kept only for drive handling) ----
-# (written with if/fi so a missing file can never abort the hook under 'set -e')
-for f in /usr/share/applications/thunar.desktop /usr/share/applications/thunar-settings.desktop /usr/share/applications/thunar-bulk-rename.desktop; do
-  if [ -f "$f" ]; then
+# ---- Keep the launcher tidy: hide the old XFCE settings dialogs (the Settings app opens them when needed) ----
+for f in /usr/share/applications/*.desktop; do
+  case "$f" in */guava-*) continue;; esac
+  if grep -qE 'X-XFCE-SettingsDialog|^Categories=.*Settings|^OnlyShowIn=.*XFCE' "$f" 2>/dev/null; then
     sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' "$f" || true
   fi
 done
+
+# ---- Installer password check needs its dictionary ----
+update-cracklib >/dev/null 2>&1 || true
 
 # ---- Remove Debian-branded installer launchers ----
 find /usr/share/applications /etc/skel /etc/xdg /usr/share/calamares /etc/calamares -type f \( -iname '*debian*.desktop' -o -iname 'calamares*.desktop' \) -delete 2>/dev/null || true
