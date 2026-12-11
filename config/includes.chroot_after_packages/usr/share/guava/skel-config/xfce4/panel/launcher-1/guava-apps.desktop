@@ -1,8 +1,0 @@
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Applications
-Comment=Open the app launcher
-Exec=/usr/local/bin/guava-launcher
-Icon=guava-os
-Terminal=false

@@ -1,7 +1,0 @@
-#!/bin/sh
-# Guava OS app launcher (press Super, or click Applications in the top bar).
-if pgrep -x rofi >/dev/null 2>&1; then
-  pkill -x rofi
-  exit 0
-fi
-exec rofi -show drun -theme /usr/share/guava/rofi/guava-launcher.rasi
