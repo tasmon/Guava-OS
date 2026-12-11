@@ -1,0 +1,174 @@
+#!/bin/sh
+# Guava OS - replaces the stock boot menus (BIOS and UEFI) with Guava-branded ones:
+# the logo sits in the middle of the screen and the menu is underneath it.
+# Runs inside live-build (the working directory may be the project folder or binary/).
+# Written defensively: if anything is unexpected it prints a warning and leaves the stock menus alone.
+
+echo "Guava OS: boot menu step (working directory: $(pwd))"
+
+# Locate the live-build project directory.
+ROOT=
+for d in . .. ../..; do
+  if [ -d "$d/binary/live" ] || [ -d "$d/binary/boot" ] || [ -d "$d/binary/isolinux" ]; then ROOT=$d; break; fi
+done
+if [ -z "$ROOT" ]; then
+  echo "W: could not find the binary/ directory (working directory: $(pwd)); skipping." >&2
+  exit 0
+fi
+cd "$ROOT" || exit 0
+echo "Guava OS: using project directory $(pwd)"
+
+V=$(cat VERSION 2>/dev/null || echo alpha)
+APPEND='boot=live components quiet splash loglevel=3 vt.global_cursor_default=0 systemd.show_status=false username=guava user-fullname=Guava hostname=guava-os locales=en_US.UTF-8 keyboard-layouts=us'
+ART=config/includes.chroot_after_packages/usr/share/guava
+
+K=$(find binary/live -maxdepth 1 -name 'vmlinuz*' 2>/dev/null | sort | tail -n1 | sed 's|.*/||')
+I=$(find binary/live -maxdepth 1 -name 'initrd*' 2>/dev/null | sort | tail -n1 | sed 's|.*/||')
+if [ -z "$K" ] || [ -z "$I" ]; then
+  echo 'WARNING: kernel or initrd not found in binary/live - boot menus left unchanged.' >&2
+  exit 0
+fi
+echo "Guava OS: kernel=$K initrd=$I"
+
+# ---- UEFI / GRUB: themed menu with the logo in the middle ----
+if [ -d binary/boot/grub ]; then
+  TD=binary/boot/grub/themes/guava
+  mkdir -p $TD
+  THEME=no
+  if [ -f $ART/grub-theme/background.png ]; then
+    cp $ART/grub-theme/*.png $TD/ 2>/dev/null
+    FONTSRC=
+    for f in /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf /usr/share/fonts/dejavu/DejaVuSans.ttf; do
+      [ -f "$f" ] && FONTSRC=$f && break
+    done
+    if [ -n "$FONTSRC" ] && command -v grub-mkfont >/dev/null 2>&1; then
+      grub-mkfont -s 22 -o $TD/menu.pf2 "$FONTSRC" 2>/dev/null
+      grub-mkfont -s 16 -o $TD/small.pf2 "$FONTSRC" 2>/dev/null
+      FN=$(strings $TD/menu.pf2 2>/dev/null | grep -m1 'DejaVu')
+      FS=$(strings $TD/small.pf2 2>/dev/null | grep -m1 'DejaVu')
+      if [ -n "$FN" ] && [ -n "$FS" ]; then
+        cat > $TD/theme.txt <<EOF
+desktop-image: "background.png"
+desktop-color: "#14101f"
+title-text: ""
+message-font: "$FS"
+message-color: "#cfc8e6"
+
++ boot_menu {
+  left = 28%
+  top = 62%
+  width = 44%
+  height = 26%
+  item_font = "$FN"
+  item_color = "#cfc8e6"
+  selected_item_font = "$FN"
+  selected_item_color = "#ffffff"
+  item_height = 44
+  item_padding = 14
+  item_spacing = 8
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ label {
+  left = 0
+  top = 93%
+  width = 100%
+  align = "center"
+  font = "$FS"
+  color = "#8f86ad"
+  text = "Use the arrow keys and press Enter    -    E to edit"
+}
+EOF
+        THEME=yes
+      fi
+    fi
+  fi
+
+  {
+    echo 'set default=0'
+    echo 'set timeout=5'
+    echo 'if loadfont unicode ; then'
+    echo '  set gfxmode=auto'
+    echo '  insmod all_video'
+    echo '  insmod gfxterm'
+    echo '  insmod png'
+    echo '  terminal_output gfxterm'
+    echo 'fi'
+    if [ "$THEME" = yes ]; then
+      echo 'insmod gfxmenu'
+      echo 'loadfont /boot/grub/themes/guava/menu.pf2'
+      echo 'loadfont /boot/grub/themes/guava/small.pf2'
+      echo 'set theme=/boot/grub/themes/guava/theme.txt'
+    else
+      echo 'set menu_color_normal=white/black'
+      echo 'set menu_color_highlight=white/magenta'
+    fi
+    echo ''
+    echo "menuentry 'Guava OS $V' {"
+    echo "  linux /live/$K $APPEND"
+    echo "  initrd /live/$I"
+    echo '}'
+    echo "menuentry 'Guava OS $V (safe graphics)' {"
+    echo "  linux /live/$K $APPEND nomodeset"
+    echo "  initrd /live/$I"
+    echo '}'
+    echo "menuentry 'Guava OS $V (failsafe)' {"
+    echo "  linux /live/$K $APPEND noapic noapm nodma nomce nolapic nosmp vga=normal nomodeset"
+    echo "  initrd /live/$I"
+    echo '}'
+  } > binary/boot/grub/grub.cfg
+  echo "Guava OS: GRUB menu written (theme: $THEME)."
+else
+  echo 'W: binary/boot/grub not found - GRUB menu left unchanged.' >&2
+fi
+
+# ---- BIOS / syslinux ----
+if [ -d binary/isolinux ]; then
+  [ -f $ART/boot-bios.png ] && cp $ART/boot-bios.png binary/isolinux/splash.png
+  UI=menu.c32
+  [ -f binary/isolinux/vesamenu.c32 ] && UI=vesamenu.c32
+  cat > binary/isolinux/isolinux.cfg <<EOF
+UI $UI
+DEFAULT guava
+PROMPT 0
+TIMEOUT 50
+MENU TITLE
+MENU BACKGROUND splash.png
+MENU VSHIFT 15
+MENU ROWS 3
+MENU MARGIN 18
+MENU TABMSGROW 21
+MENU CMDLINEROW 21
+MENU TIMEOUTROW 23
+MENU COLOR border 0 #00000000 #00000000 none
+MENU COLOR title 1;37;40 #ffffffff #00000000 none
+MENU COLOR sel 7;37;40 #ffffffff #ffff4f86 all
+MENU COLOR unsel 37;40 #ffe6e0f0 #00000000 none
+MENU COLOR tabmsg 37;40 #ffb8a8d0 #00000000 none
+MENU COLOR timeout 37;40 #ffb8a8d0 #00000000 none
+MENU COLOR timeout_msg 37;40 #ffb8a8d0 #00000000 none
+
+LABEL guava
+  MENU LABEL Guava OS $V
+  KERNEL /live/$K
+  APPEND initrd=/live/$I $APPEND
+
+LABEL safe
+  MENU LABEL Guava OS $V (safe graphics)
+  KERNEL /live/$K
+  APPEND initrd=/live/$I $APPEND nomodeset
+
+LABEL failsafe
+  MENU LABEL Guava OS $V (failsafe)
+  KERNEL /live/$K
+  APPEND initrd=/live/$I $APPEND noapic noapm nodma nomce nolapic nosmp vga=normal nomodeset
+EOF
+  echo 'Guava OS: syslinux menu written.'
+else
+  echo 'W: binary/isolinux not found - BIOS menu left unchanged.' >&2
+fi
+exit 0

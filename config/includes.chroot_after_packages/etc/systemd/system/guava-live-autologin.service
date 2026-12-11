@@ -1,0 +1,12 @@
+[Unit]
+Description=Guava OS live session automatic sign-in
+ConditionKernelCommandLine=boot=live
+After=live-config.service
+Before=display-manager.service sddm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/guava-live-autologin
+
+[Install]
+WantedBy=multi-user.target

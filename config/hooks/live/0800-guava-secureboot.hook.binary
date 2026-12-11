@@ -1,0 +1,31 @@
+#!/bin/sh
+# Guava OS - Secure Boot check.
+# Current live-build (Debian 13) adds Debian's Microsoft-signed shim and signed GRUB by itself
+# (auto/config passes --uefi-secure-boot enable). This hook only reports what ended up in the image.
+# It never fails the build.
+
+echo "Guava OS: Secure Boot check (working directory: $(pwd))"
+# Locate the live-build project directory: hooks may start in the project root or inside binary/.
+ROOT=
+for d in . .. ../..; do
+  if [ -d "$d/binary/live" ] || [ -d "$d/binary/boot" ] || [ -d "$d/binary/isolinux" ]; then ROOT=$d; break; fi
+done
+if [ -z "$ROOT" ]; then
+  echo "W: could not find the binary/ directory (working directory: $(pwd)); skipping." >&2
+  ls -la 2>&1 | head -20 >&2
+  exit 0
+fi
+cd "$ROOT" || exit 0
+for f in binary/EFI/boot/bootx64.efi binary/EFI/boot/grubx64.efi binary/EFI/boot/mmx64.efi binary/EFI/debian/grub.cfg; do
+  if [ -f "$f" ]; then
+    echo "  found   $f ($(wc -c < "$f") bytes)"
+  else
+    echo "  missing $f"
+  fi
+done
+if [ -f binary/EFI/boot/bootx64.efi ] && grep -qa 'shim' binary/EFI/boot/bootx64.efi 2>/dev/null; then
+  echo 'Guava OS: Secure Boot support enabled (shim present).'
+else
+  echo 'WARNING: shim not detected in binary/EFI/boot - this ISO may not support Secure Boot.' >&2
+fi
+exit 0

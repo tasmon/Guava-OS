@@ -1,0 +1,188 @@
+#!/bin/sh
+# Guava OS - branding and desktop defaults. Runs inside the image chroot.
+set -e
+
+GV=$(cat /usr/share/guava/VERSION 2>/dev/null || echo alpha)
+
+# ---- Identity ----
+cat > /etc/os-release <<EOF
+PRETTY_NAME='Guava OS $GV'
+NAME='Guava OS'
+VERSION_ID='$GV'
+VERSION='$GV (alpha)'
+VERSION_CODENAME=trixie
+ID=guava
+ID_LIKE=debian
+HOME_URL='https://linkcore.xyz'
+SUPPORT_URL='mailto:info@linkcore.xyz'
+BUG_REPORT_URL='https://github.com/tasmon/Guava-OS/issues'
+LOGO=guava-os
+ANSI_COLOR='38;2;255;79;134'
+DEFAULT_HOSTNAME=guava-os
+VARIANT='Alpha'
+EOF
+
+cat > /etc/issue <<'EOF'
+Guava OS \n \l
+
+EOF
+cp /etc/issue /etc/issue.net
+
+cat > /etc/motd <<EOF
+
+  Guava OS $GV  -  modern, light and fast.
+  Support: info@linkcore.xyz    Website: linkcore.xyz
+  Created by Tasmon Islam
+
+EOF
+
+# ---- Locale ----
+echo 'en_US.UTF-8 UTF-8' > /etc/locale.gen
+locale-gen
+update-locale LANG=en_US.UTF-8
+
+# ---- Logo as an icon ----
+mkdir -p /usr/share/pixmaps /usr/share/icons/hicolor/scalable/apps /usr/share/icons/hicolor/256x256/apps
+cp /usr/share/guava/logo.svg /usr/share/pixmaps/guava-os.svg
+cp /usr/share/guava/logo.svg /usr/share/icons/hicolor/scalable/apps/guava-os.svg
+cp /usr/share/guava/logo-256.png /usr/share/icons/hicolor/256x256/apps/guava-os.png 2>/dev/null || true
+
+# ---- Default settings for every new user (copied from a visible folder) ----
+mkdir -p /etc/skel/.config
+cp -a /usr/share/guava/skel-config/. /etc/skel/.config/
+
+# ---- Login screen (SDDM) ----
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/10-guava.conf <<'EOF'
+[Theme]
+Current=breeze
+CursorTheme=breeze_cursors
+Font=Inter,10,-1,5,50,0,0,0,0,0
+
+[General]
+Numlock=on
+EOF
+for t in /usr/share/sddm/themes/breeze /usr/share/sddm/themes/debian-breeze; do
+  if [ -d "$t" ]; then
+    cat > "$t/theme.conf.user" <<'EOF'
+[General]
+type=image
+background=/usr/share/wallpapers/Guava-Pink/contents/images/2560x1440.jpg
+EOF
+  fi
+done
+
+# ---- Browser, Wi-Fi help and welcome launchers ----
+chmod +x /usr/local/bin/guava-browser /usr/local/bin/guava-welcome /usr/local/bin/guava-wifi-help /usr/local/sbin/guava-chrome-install /usr/local/sbin/guava-live-autologin
+update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/local/bin/guava-browser 300 || true
+update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/local/bin/guava-browser 300 || true
+systemctl enable guava-chrome-install.service
+systemctl enable guava-live-autologin.service
+
+cat > /usr/share/applications/guava-browser.desktop <<'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Web Browser
+GenericName=Web Browser
+Comment=Browse the web (Google Chrome when installed, otherwise the built-in browser)
+Exec=/usr/local/bin/guava-browser %U
+Icon=internet-web-browser
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+EOF
+
+cat > /usr/share/applications/guava-wifi-help.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Wi-Fi Help
+Comment=Check your wireless adapter and drivers
+Exec=/usr/local/bin/guava-wifi-help
+Icon=network-wireless
+Categories=System;Settings;
+EOF
+
+cat > /usr/share/applications/guava-welcome.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Welcome to Guava OS
+Comment=Quick tips and support
+Exec=/usr/local/bin/guava-welcome --force
+Icon=guava-os
+Categories=System;
+EOF
+
+cat > /usr/share/applications/guava-install.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Install Guava OS
+Comment=Install Guava OS on this computer (preview)
+Exec=sh -c 'sudo -E calamares'
+TryExec=/usr/bin/calamares
+Icon=guava-os
+Categories=System;
+EOF
+
+mkdir -p /etc/skel/Desktop
+cp /usr/share/applications/guava-install.desktop /etc/skel/Desktop/
+chmod +x /etc/skel/Desktop/guava-install.desktop
+
+# Show one web browser entry: ours (it opens Chrome once installed, otherwise Falkon).
+for f in /usr/share/applications/org.kde.falkon.desktop /usr/share/applications/falkon.desktop; do
+  if [ -f "$f" ]; then
+    sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' "$f" || true
+  fi
+done
+
+# ---- Flatpak + Flathub (apps are downloaded on demand) ----
+mkdir -p /etc/flatpak/remotes.d
+curl -fsSL --retry 3 https://dl.flathub.org/repo/flathub.flatpakrepo -o /etc/flatpak/remotes.d/flathub.flatpakrepo || rm -f /etc/flatpak/remotes.d/flathub.flatpakrepo
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+
+# ---- Installer password check needs its dictionary ----
+update-cracklib >/dev/null 2>&1 || true
+
+# ---- Remove Debian-branded installer launchers ----
+find /usr/share/applications /etc/skel /etc/xdg /usr/share/calamares /etc/calamares -type f \( -iname '*debian*.desktop' -o -iname 'calamares*.desktop' \) -delete 2>/dev/null || true
+
+# ---- Calamares installer branding ----
+BD=$(find /etc/calamares /usr/share/calamares -name branding.desc 2>/dev/null | head -n1 || true)
+if [ -n "$BD" ]; then
+  SRC=$(dirname "$BD")
+  DST=$(dirname "$SRC")/guava
+  rm -rf "$DST"
+  cp -a "$SRC" "$DST" || true
+  D="$DST/branding.desc"
+  if [ -f "$D" ]; then
+    sed -i -e 's/Debian GNU\/Linux/Guava OS/g' -e 's/Debian/Guava OS/g' "$D" || true
+    sed -i -E 's#^componentName:.*#componentName:  guava#' "$D" || true
+    sed -i -E 's#^( *productUrl:).*#\1 https://linkcore.xyz#; s#^( *supportUrl:).*#\1 mailto:info@linkcore.xyz#; s#^( *knownIssuesUrl:).*#\1 https://github.com/tasmon/Guava-OS/issues#; s#^( *releaseNotesUrl:).*#\1 https://github.com/tasmon/Guava-OS/releases#' "$D" || true
+    for img in $(grep -oE '"[^"]+\.png"' "$D" | tr -d '"' | sort -u); do
+      case "$img" in
+        slide*|*slideshow*) ;;
+        *) cp /usr/share/guava/logo-256.png "$DST/$img" 2>/dev/null || true ;;
+      esac
+    done
+  fi
+  for sc in /etc/calamares/settings.conf /usr/share/calamares/settings.conf; do
+    if [ -f "$sc" ]; then
+      sed -i -E 's#^branding:.*#branding: guava#' "$sc" || true
+    fi
+  done
+fi
+
+# ---- Boot splash (Plymouth) ----
+plymouth-set-default-theme guava || true
+update-initramfs -u || true
+
+# ---- Trim the image: documentation, man pages and extra locales can be fetched later ----
+# (licence texts - the 'copyright' files - are kept on purpose)
+find /usr/share/doc -type f ! -name copyright -delete 2>/dev/null || true
+find /usr/share/doc -type l -delete 2>/dev/null || true
+find /usr/share/doc -type d -empty -delete 2>/dev/null || true
+rm -rf /usr/share/man/* /usr/share/info/* /usr/share/lintian /usr/share/groff 2>/dev/null || true
+find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'locale.alias' -exec rm -rf {} + 2>/dev/null || true
+apt-get clean || true
+
+exit 0

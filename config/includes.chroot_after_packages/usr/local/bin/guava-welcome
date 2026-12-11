@@ -1,0 +1,22 @@
+#!/bin/sh
+# Guava OS welcome window (shown at first sign-in; reopen it from the Applications menu).
+V=$(cat /usr/share/guava/VERSION 2>/dev/null || echo alpha)
+FLAG=$HOME/.config/guava/welcome-done
+if [ "$1" != '--force' ]; then
+  [ -f $FLAG ] && exit 0
+  sleep 6
+fi
+
+kdialog --title 'Welcome to Guava OS' --icon guava-os --yes-label 'Get started' --no-label "Don't show again" --yesno "<h2>Welcome to Guava OS</h2>
+<p><b>Alpha $V</b> - thank you for testing!</p>
+<p><b>Get online:</b> use the network icon in the taskbar. Google Chrome and extra drivers download automatically once you are connected.</p>
+<p><b>Get apps:</b> open <i>Discover</i> in the taskbar - thousands of apps from Flathub and Debian.</p>
+<p><b>Settings:</b> open <i>System Settings</i> for Wi-Fi, display, sound, wallpapers and more.</p>
+<p><b>Wi-Fi trouble?</b> Open <i>Wi-Fi Help</i> from the Applications menu.</p>
+<p>This is an early alpha, so please tell us what breaks:<br><b>info@linkcore.xyz</b> - linkcore.xyz<br>Created by Tasmon Islam</p>"
+rc=$?
+if [ $rc -ne 0 ] && [ "$1" != '--force' ]; then
+  mkdir -p $HOME/.config/guava
+  touch $FLAG
+fi
+exit 0

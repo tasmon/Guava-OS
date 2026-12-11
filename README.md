@@ -4,7 +4,7 @@
 
 # Guava OS
 
-**A modern, lightweight desktop OS. Small download, runs from a USB stick on almost any 64-bit PC, and fetches everything else once you are online.**
+**A modern, lightweight desktop OS built on KDE Plasma. Small download, runs from a USB stick on almost any 64-bit PC, and fetches everything else once you are online.**
 
 [Download](https://github.com/tasmon/Guava-OS/releases/latest) &nbsp;|&nbsp; [Report a problem](https://github.com/tasmon/Guava-OS/issues) &nbsp;|&nbsp; info@linkcore.xyz
 
@@ -23,7 +23,7 @@
 
 </div>
 
-> **Status: early alpha (0.3.0-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
+> **Status: early alpha (0.4.0-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
 
 ---
 
@@ -52,23 +52,22 @@
 
 ## What is Guava OS?
 
-Guava OS is a small, fast desktop operating system designed to feel modern. It has a translucent top bar with an *Applications* menu and a centred clock, a floating dock at the bottom, clean windows with minimize, maximize and close buttons, flat icons and a calm colour palette.
+Guava OS is a small, fast desktop operating system designed to feel modern and stay out of your way. It runs **KDE Plasma** with a clean taskbar at the bottom (launcher and pinned apps in the centre, tray and clock on the right), a complete System Settings app, round window buttons that actually work, and a Guava-branded boot screen, login screen and wallpapers.
 
-Under the hood it is **Debian 13 "trixie"** (64-bit, Linux 6.12 LTS) with a handful of lightweight desktop components. That keeps it fast on old computers while giving newer hardware, including recent Wi-Fi chips, a current kernel.
+Under the hood it is **Debian 13 "trixie"** (64-bit, Linux 6.12 LTS). That keeps it fast and stable on old computers, while giving newer hardware, including recent Wi-Fi chips, a current kernel.
 
 The ISO is deliberately small. It contains only what is needed to boot, get online and use the web. Everything else is downloaded when you want it.
 
 ## Highlights
 
-- **Modern, polished interface**: translucent top bar, floating dock, clean window titlebars, Guava wallpapers, and a branded boot menu and boot screen.
-- **Small ISO**: no bundled office suite, media player or other large apps. Chrome, extra drivers and apps download once you are online.
-- **A small built-in web browser**, and **Google Chrome** with the Chrome Web Store, downloaded automatically on first connection.
-- **Dolphin** file manager.
-- **Branded boot**: the Guava logo and a terminal-style status area, every time.
+- **Modern, complete desktop**: KDE Plasma with a Guava taskbar, a full-featured **System Settings** (Wi-Fi, Bluetooth, display, sound, wallpapers, power, keyboard, mouse, users, date and time, about), working window buttons, a dark theme with a Guava pink accent, and a consistent font and icon set.
+- **Guava branding everywhere**: new logo, a boot menu with the logo in the middle, a boot screen with a terminal-style status area, a branded login screen and five Guava wallpapers.
+- **Small ISO**: only the essentials are included. Google Chrome, extra drivers and apps download once you are online.
+- **Apps are one click away**: **Discover** (Flathub and Debian) is in the taskbar. **Dolphin** (files), **Konsole** (terminal), **KWrite** (editor), **Ark** (archives), **Spectacle** (screenshots) and the **Falkon** browser are included.
+- **Google Chrome** with the Chrome Web Store, downloaded automatically on first connection.
 - **Wide Wi-Fi support**: firmware for Intel, Realtek, Atheros/Qualcomm, Broadcom, MediaTek/Ralink, Marvell and TI chips, a current kernel, and a built-in *Wi-Fi Help* tool. USB tethering from Android and iPhone works for getting online.
 - **Secure Boot** support (Debian-signed shim and bootloader).
-- **Flatpak** ready, with the Flathub repository already added.
-- **Runs on old hardware**: any 64-bit Intel Core 2 Duo (2006+) or AMD64 CPU. Compressed-RAM swap and an out-of-memory guard help 2-4 GB machines.
+- **Runs on old hardware**: any 64-bit Intel Core 2 Duo (2006+) or AMD64 CPU. Compressed-RAM swap, an out-of-memory guard and file indexing turned off keep 2-4 GB machines responsive.
 - **Live and private by default**: nothing is written to your drive unless you install.
 
 ## Download and verify
@@ -77,8 +76,8 @@ The ISO is deliberately small. It contains only what is needed to boot, get onli
 2. Download `guava-os-<version>-amd64.iso` and `SHA256SUMS`.
    *If the ISO is shown as several `.part` files, download them all and join them: Linux/macOS `cat guava-os-*.iso.part* > guava-os.iso`, Windows `copy /b file.part00 + file.part01 guava-os.iso`.*
 3. Check the download is intact:
-   - **Windows (PowerShell):** `Get-FileHash .\guava-os-0.3.0-alpha-amd64.iso -Algorithm SHA256`
-   - **macOS:** `shasum -a 256 guava-os-0.3.0-alpha-amd64.iso`
+   - **Windows (PowerShell):** `Get-FileHash .\guava-os-0.4.0-alpha-amd64.iso -Algorithm SHA256`
+   - **macOS:** `shasum -a 256 guava-os-0.4.0-alpha-amd64.iso`
    - **Linux:** `sha256sum -c SHA256SUMS`
 
    The result must match the value in `SHA256SUMS`.
@@ -109,7 +108,7 @@ Warning: this erases everything on the USB stick.
 - balenaEtcher, or in Terminal: `diskutil list`, then `diskutil unmountDisk /dev/diskN` and `sudo dd if=guava-os.iso of=/dev/rdiskN bs=4m` (replace N with your USB stick; double-check it!).
 
 **Linux**
-- `sudo dd if=guava-os-0.3.0-alpha-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync` (replace `sdX` with your stick, **not** a system disk), or use GNOME Disks > *Restore Disk Image*.
+- `sudo dd if=guava-os-0.4.0-alpha-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync` (replace `sdX` with your stick, **not** a system disk), or use GNOME Disks > *Restore Disk Image*.
 
 ## Start your computer from the USB stick
 
@@ -146,29 +145,27 @@ Guava OS boots with **UEFI Secure Boot enabled**. It uses Debian's shim (signed 
 You are signed in automatically as **guava**. If a sign-in screen appears, the username is **guava** and the password is **live** (administrator rights without a password in the live session).
 
 **The desktop**
-- **Top bar:** *Applications* menu on the left (or press the Super key), the clock in the middle, and on the right the system tray (Wi-Fi, Bluetooth, volume, battery) and the power menu.
-- **Dock (bottom):** Guava logo (opens the launcher), Web Browser, Files (Dolphin), Terminal, Text Editor, Get Apps, Settings. It hides when a window needs the space. Right-click an icon for options.
-- **Windows:** round minimize, maximize and close buttons are at the top right of every window; close turns red when you hover it.
-- **App launcher:** click **Applications** (top left) or press the **Super** key. A rounded card opens with a search box and a grid of app icons; type to find an app, press Enter to start it, press Esc or click outside to close.
-- **Settings:** the Settings app in the dock has a sidebar and cards: Wi-Fi (scan, connect, passwords), Bluetooth, Display (resolution, brightness, text size), Sound, Appearance (wallpapers, dock size), Keyboard, Mouse & Touchpad, Power, Date & Time and About.
-- **Welcome window:** shown at first sign-in with quick tips. Reopen it from *Applications > Welcome to Guava OS*.
-- **Desktop icons:** removable drives appear on the desktop; in the live session there is an **Install Guava OS** icon.
+- **Taskbar (bottom):** the **Guava button** (application launcher) and your pinned apps in the centre: Web Browser, Files, Terminal, Text Editor, Discover (apps) and System Settings. The system tray (Wi-Fi, Bluetooth, volume, battery) and the clock are on the right; the button at the far right shows the desktop.
+- **Application launcher:** click the Guava button or press the **Super** key. Search by typing, browse by category, and right-click the button to switch to a grid or full-screen view (*Show Alternatives*).
+- **Windows:** minimize, maximize and close buttons are at the top right of every window.
+- **System Settings:** everything lives in one app with a sidebar: Wi-Fi and networking, Bluetooth, display, sound, wallpapers and appearance, notifications, power, keyboard, mouse and touchpad, default applications, users, date and time, language, and **About This System** (hardware and software details).
+- **Welcome window:** shown at first sign-in with quick tips. Reopen it from the launcher (*Welcome to Guava OS*).
+- **Desktop icons:** removable drives appear in Dolphin and on the desktop; in the live session there is an **Install Guava OS** icon.
 
-**Connect to the internet** - click the network icon in the top bar, choose your Wi-Fi and enter the password. Wired connections work automatically. As soon as you are online, Google Chrome (and, on installed systems, extra firmware) downloads in the background.
+**Connect to the internet** - click the network icon in the taskbar, choose your Wi-Fi and enter the password. Wired connections work automatically. As soon as you are online, Google Chrome (and, on installed systems, extra firmware) downloads in the background.
 
-**Bluetooth** - tray icon > *Setup New Device*. **Sound** - volume icon in the tray.
+**Bluetooth** - tray icon or *System Settings > Bluetooth*. **Sound** - volume icon in the tray (mouse wheel changes the volume).
 
 **Useful shortcuts**
 
 | Keys | Action |
 |---|---|
-| Super | Open the app launcher |
-| Super + E | Files (Dolphin) |
-| Super + T | Terminal |
-| Super + S | Settings |
+| Super | Open the application launcher |
+| Alt + Space | Search apps and files (KRunner) |
+| Ctrl + Alt + T | Open a terminal |
 | Alt + Tab | Switch windows |
 | Alt + F4 | Close window |
-| Print Screen | Take a screenshot |
+| Print Screen | Take a screenshot (Spectacle) |
 
 ## Software: what is included and how to get more
 
@@ -176,18 +173,18 @@ To keep the ISO small, Guava OS only includes the essentials. Everything else is
 
 | Need | Included | Notes |
 |---|---|---|
-| Web browser | **Web** (Epiphany) | Small built-in browser, works offline-first and out of the box |
-| Web browser (full) | **Google Chrome** | Downloaded automatically the first time you are online; then the Web Browser icon opens Chrome |
-| File manager | **Files** (Dolphin) | Tabs, split view, previews, network shares, USB support |
-| Terminal | **Terminal** | Full Linux command line |
-| Text editor | **Text Editor** (Mousepad) | |
-| Archives | **Archive Manager** | ZIP, 7z, TAR, GZ and more; right-click files in Files |
-| PDFs | **Web browser** | Opens PDFs; get a dedicated reader from *Get Apps* if you prefer |
-| Settings | **Settings** | Wi-Fi, Bluetooth, display, sound, wallpapers, keyboard, power, date and time |
-| Screenshots | Screenshot tool | Print Screen |
+| Web browser | **Web Browser** | Opens Google Chrome once it has been downloaded; until then the built-in **Falkon** browser |
+| File manager | **Dolphin** | Tabs, split view, previews, network shares, USB support |
+| Terminal | **Konsole** | Full Linux command line |
+| Text editor | **KWrite** | Syntax highlighting, tabs |
+| Archives | **Ark** | ZIP, 7z, TAR, GZ and more; right-click files in Dolphin |
+| PDFs | **Web browser** | Opens PDFs; get a dedicated reader from Discover if you prefer |
+| Settings | **System Settings** | Wi-Fi, Bluetooth, display, sound, wallpapers, keyboard, power, date and time |
+| App store | **Discover** | Flathub and Debian apps in one place |
+| Screenshots | **Spectacle** | Print Screen |
 
 **Get more apps** (office suite, media players, photo editors, games, and so on):
-1. **Get Apps** (in the dock): the first time you click it, it offers to download the app store (about 150 MB). After that it opens a store with Flathub and Debian apps.
+1. **Discover** (in the taskbar): search, click *Install*. It uses Flathub and the Debian archive.
 2. **Flatpak** from the terminal: Flathub is already added. Example: `flatpak install flathub org.libreoffice.LibreOffice`. Browse [flathub.org](https://flathub.org).
 3. **apt** (Debian packages): `sudo apt update` then `sudo apt install <name>` (for example `vlc`, `gimp`, `libreoffice`).
 4. Downloaded `.deb` files install with `sudo apt install ./file.deb`. AppImage files run after you make them executable.
@@ -213,7 +210,7 @@ Guava OS uses Debian's Linux 6.12 kernel and a large set of firmware, so most Wi
 
 **Graphics:** Intel (GMA 4500 and newer), AMD Radeon (`radeon` / `amdgpu`) and NVIDIA through the open *nouveau* driver. Very old GPUs fall back to software rendering, which is slower but works. Proprietary NVIDIA drivers are not included.
 
-**Audio, touchpads, keyboards, touchscreens:** supported. **Printers:** install `cups` from *Get Apps* or `sudo apt install cups system-config-printer` when needed.
+**Audio, touchpads, keyboards, touchscreens:** supported. **Printers:** install the printing system from Discover or with `sudo apt install cups` when needed; printers then appear in System Settings.
 
 **Extra firmware after install:** on an installed system, a background service downloads the complete firmware collection the first time you are online, so rare devices work after one more reboot.
 
@@ -251,7 +248,7 @@ If the installer fails, please open an issue with the message you saw. The live 
 
 **The system feels slow** - on 2 GB machines close extra tabs; zram swap is automatic. Live mode runs from the USB stick, so a USB 3.0 stick or an installed system is faster. In Chrome you can disable hardware acceleration under Settings > System.
 
-**Boot screen or dock looks wrong** - please report it with a photo and your computer model.
+**Boot screen or taskbar looks wrong** - please report it with a photo and your computer model.
 
 ## FAQ
 
@@ -292,7 +289,7 @@ You need Debian 13 (a real install, a VM, or a `debian:trixie` container run wit
 ```
 sudo apt update
 sudo apt install apt-utils live-build debootstrap squashfs-tools xorriso mtools dosfstools \
-  syslinux syslinux-common isolinux grub-pc-bin grub-efi-amd64-bin librsvg2-bin curl \
+  syslinux syslinux-common isolinux grub-pc-bin grub-efi-amd64-bin librsvg2-bin curl binutils \
   python3 python3-numpy python3-scipy python3-pil python3-cairosvg fonts-inter debian-archive-keyring
 git clone https://github.com/tasmon/Guava-OS.git
 cd Guava-OS
@@ -314,24 +311,24 @@ config/hooks/live/               theme build, branding, desktop, Secure Boot and
 config/includes.chroot_after_packages/
   etc/                           Chrome policy, login screen, zram, Chrome installer service
   usr/share/guava/               start page, logo, boot-menu background
-  usr/share/guava/skel-config/   default desktop settings for new users (panel, dock, theme, shortcuts)
+  usr/share/guava/skel-config/   default desktop settings for new users (theme, fonts, window buttons)
+  usr/share/plasma/look-and-feel/org.guava.os/   taskbar layout, splash screen and defaults
   usr/share/plymouth/themes/guava/   boot screen theme
-  usr/share/guava/rofi/          app launcher theme
   usr/local/bin/, usr/local/sbin/    Guava Settings, launcher and helper scripts
 tools/                           generators for wallpapers, window theme and boot images; package filter
 .github/workflows/build.yml      automatic ISO build and release
 ```
 
-Common tweaks: edit `packages.txt`; change panel and dock layout in `usr/share/guava/skel-config/`; edit the launcher look in `usr/share/guava/rofi/guava-launcher.rasi`; edit the Settings app in `usr/local/bin/guava-settings`; make new wallpapers with `tools/make-wallpapers.py`; change the accent colour in `config/hooks/live/0040-guava-theme.hook.chroot` and the skel settings (pick another `io.elementary.stylesheet.<colour>`).
+Common tweaks: edit `packages.txt`; change the taskbar layout and pinned apps in `usr/share/plasma/look-and-feel/org.guava.os/contents/layouts/org.kde.plasma.desktop-layout.js`; change colours, fonts and window buttons in `usr/share/guava/skel-config/`; make new wallpapers with `tools/make-wallpapers.py` and boot artwork with `tools/make-boot-assets.py`.
 
 Contributions and bug reports are welcome through [Issues](https://github.com/tasmon/Guava-OS/issues).
 
 ## Licences and trademarks
 
 - The Guava OS build scripts, configuration and artwork are released under the [MIT licence](LICENSE).
-- The ISO contains many third-party packages (Linux kernel, XFCE components, Plank and others), each under its own open-source or redistributable licence. Licence texts are in `/usr/share/doc/*/copyright` inside the system, and source code is available from the Debian archive (sources.debian.org).
-- The GTK stylesheet and icon theme come from the elementary OS project (GPL-3.0) and are built from source during the ISO build. "elementary" is a trademark of elementary, Inc.; Guava OS is not affiliated with it. Dolphin is part of KDE (GPL), and the Web browser is GNOME Web (Epiphany, GPL).
-- **Google Chrome** and **Chrome** are trademarks of Google LLC. Chrome is downloaded from Google by the user's computer and is subject to Google's Terms of Service. Guava OS is not affiliated with or endorsed by Google, Debian or the XFCE project. Debian is a registered trademark of Software in the Public Interest, Inc.
+- The ISO contains many third-party packages (Linux kernel, KDE Plasma, Dolphin and others), each under its own open-source or redistributable licence. Licence texts are in `/usr/share/doc/*/copyright` inside the system, and source code is available from the Debian archive (sources.debian.org).
+- The desktop is KDE Plasma with the Breeze theme and icons (GPL/LGPL); KDE and Plasma are trademarks of KDE e.V. Dolphin, Konsole, KWrite, Ark, Spectacle, Discover and Falkon are KDE software (GPL/LGPL).
+- **Google Chrome** and **Chrome** are trademarks of Google LLC. Chrome is downloaded from Google by the user's computer and is subject to Google's Terms of Service. Guava OS is not affiliated with or endorsed by Google, Debian or KDE. Debian is a registered trademark of Software in the Public Interest, Inc.
 - Secure Boot uses the shim bootloader (signed by Microsoft) and GRUB, both distributed by Debian.
 - Some firmware in the image is non-free but redistributable.
 

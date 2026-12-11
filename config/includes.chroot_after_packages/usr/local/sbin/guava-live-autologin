@@ -1,0 +1,26 @@
+#!/bin/sh
+# Guava OS - automatic sign-in for the LIVE session only (runs when booted with boot=live).
+U=guava
+
+if ! id $U >/dev/null 2>&1; then
+  GROUPS_WANTED='sudo audio video plugdev netdev cdrom dialout floppy bluetooth lpadmin scanner'
+  G=''
+  for g in $GROUPS_WANTED; do
+    getent group $g >/dev/null 2>&1 && G="$G,$g"
+  done
+  useradd -m -s /bin/bash -c Guava ${G:+-G ${G#,}} $U || exit 0
+  echo "$U:live" | chpasswd
+  echo "$U ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/guava-live
+  chmod 440 /etc/sudoers.d/guava-live
+fi
+
+SESSION=plasma.desktop
+[ -f /usr/share/xsessions/plasmax11.desktop ] && SESSION=plasmax11.desktop
+
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/60-guava-live.conf <<EOF
+[Autologin]
+User=$U
+Session=$SESSION
+Relogin=false
+EOF

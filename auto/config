@@ -1,0 +1,39 @@
+#!/bin/bash
+set -e
+
+HELP=$(lb config --help 2>&1 || true)
+ARGS=()
+# add OPTION VALUE  -> only added when this live-build version knows the option
+add() {
+  if echo "$HELP" | grep -q -- "$1"; then
+    ARGS+=("$1" "$2")
+  else
+    echo "W: this live-build does not support $1, skipping" >&2
+  fi
+}
+
+ARGS+=(--mode debian --distribution trixie --architectures amd64)
+ARGS+=(--archive-areas 'main contrib non-free non-free-firmware')
+add --debian-installer none
+add --binary-images iso-hybrid
+add --bootloaders 'syslinux,grub-efi'
+add --uefi-secure-boot enable
+add --image-name guava-os
+add --iso-application 'Guava OS'
+add --iso-publisher 'Tasmon Islam - https://linkcore.xyz - info@linkcore.xyz'
+add --iso-volume 'GUAVA_OS'
+add --linux-flavours amd64
+add --apt-recommends false
+add --apt-indices false
+add --apt-source-archives false
+add --firmware-chroot true
+add --firmware-binary false
+add --memtest none
+add --win32-loader false
+add --security true
+add --updates true
+add --backports false
+add --chroot-squashfs-compression-type xz
+add --bootappend-live 'boot=live components quiet splash loglevel=3 vt.global_cursor_default=0 systemd.show_status=false username=guava user-fullname=Guava hostname=guava-os locales=en_US.UTF-8 keyboard-layouts=us'
+
+lb config noauto "${ARGS[@]}" "${@}"

@@ -1,0 +1,26 @@
+{
+  "BookmarkBarEnabled": true,
+  "DefaultBrowserSettingEnabled": false,
+  "PromotionalTabsEnabled": false,
+  "ManagedBookmarks": [
+    {
+      "toplevel_name": "Guava OS"
+    },
+    {
+      "name": "Chrome Web Store",
+      "url": "https://chromewebstore.google.com"
+    },
+    {
+      "name": "Flathub (Linux apps)",
+      "url": "https://flathub.org"
+    },
+    {
+      "name": "Website - linkcore.xyz",
+      "url": "https://linkcore.xyz"
+    },
+    {
+      "name": "Guava OS help",
+      "url": "https://github.com/tasmon/Guava-OS#readme"
+    }
+  ]
+}

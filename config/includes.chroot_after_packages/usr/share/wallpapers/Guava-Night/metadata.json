@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "Guava-Night",
+    "Name": "Guava Night",
+    "Description": "Guava OS wallpaper",
+    "Authors": [
+      {
+        "Name": "Tasmon Islam",
+        "Email": "info@linkcore.xyz"
+      }
+    ],
+    "License": "MIT",
+    "Website": "https://linkcore.xyz"
+  }
+}

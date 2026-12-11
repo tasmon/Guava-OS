@@ -1,0 +1,26 @@
+#!/bin/sh
+# Guava OS - shows your wireless adapter and driver status so problems are easy to report.
+OUT=$(mktemp)
+{
+  echo '=== Guava OS Wi-Fi report ==='
+  echo
+  echo '--- Wireless switches (blocked = off) ---'
+  rfkill list 2>&1
+  echo
+  echo '--- Network adapters (PCI) ---'
+  lspci -nnk 2>/dev/null | grep -iA3 -E 'network|ethernet|wireless'
+  echo
+  echo '--- Network adapters (USB) ---'
+  lsusb 2>/dev/null
+  echo
+  echo '--- Wi-Fi interfaces ---'
+  iw dev 2>&1
+  echo
+  echo '--- Firmware messages ---'
+  dmesg 2>/dev/null | grep -iE 'firmware|iwlwifi|rtw|rtl8|ath|brcm|mt76|mt79|b43|wlan' | tail -n 40
+  echo
+  echo 'Tips: no internet? Connect an Ethernet cable, or plug in an Android phone and enable USB tethering (iPhones also work).'
+  echo 'Send this report to info@linkcore.xyz so support can add your adapter.'
+} > $OUT 2>&1
+kdialog --title 'Wi-Fi Help' --textbox $OUT 760 560
+rm -f $OUT
