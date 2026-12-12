@@ -1,19 +1,2 @@
 [General]
-AccentColor=255,79,134
-ColorScheme=BreezeDark
-Name=Breeze Dark
-accentColorFromWallpaper=false
 BrowserApplication=guava-browser.desktop
-font=Inter,10,-1,5,50,0,0,0,0,0
-menuFont=Inter,10,-1,5,50,0,0,0,0,0
-smallestReadableFont=Inter,8,-1,5,50,0,0,0,0,0
-toolBarFont=Inter,10,-1,5,50,0,0,0,0,0
-fixed=DejaVu Sans Mono,10,-1,5,50,0,0,0,0,0
-
-[Icons]
-Theme=breeze-dark
-
-[KDE]
-LookAndFeelPackage=org.guava.os
-SingleClick=false
-widgetStyle=Breeze

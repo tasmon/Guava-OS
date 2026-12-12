@@ -1,6 +1,6 @@
 # Guava OS boot splash: logo, sliding bar, and a terminal-style status area at the bottom.
-Window.SetBackgroundTopColor(0.078, 0.063, 0.122);
-Window.SetBackgroundBottomColor(0.165, 0.090, 0.251);
+Window.SetBackgroundTopColor(0.137, 0.149, 0.161);
+Window.SetBackgroundBottomColor(0.106, 0.118, 0.125);
 
 logo.image = Image("logo.png");
 logo.sprite = Sprite(logo.image);
@@ -35,7 +35,7 @@ fun add_line (line)
   status.text[status.count - 1] = line;
   for (local.i = 0; local.i < status.count; local.i++) {
     if (status.text[local.i] != "") {
-      local.img = Image.Text("> " + status.text[local.i], 0.62, 0.92, 0.72, 1, "DejaVu Sans Mono 10");
+      local.img = Image.Text("> " + status.text[local.i], 0.55, 0.80, 0.95, 1, "DejaVu Sans Mono 10");
       status.sprite[local.i].SetImage(local.img);
       status.sprite[local.i].SetOpacity(0.30 + 0.70 * (local.i + 1) / status.count);
     }

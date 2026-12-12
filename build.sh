@@ -20,9 +20,7 @@ chmod +x auto/config auto/clean config/hooks/live/*.hook.* $OVERLAY/usr/local/bi
 mkdir -p $OVERLAY/usr/share/guava
 echo $VERSION > $OVERLAY/usr/share/guava/VERSION
 
-# Generate the artwork so the repository stays text-only (old images are removed first).
-rm -rf $OVERLAY/usr/share/wallpapers
-python3 tools/make-wallpapers.py   || echo 'WARNING: wallpaper generation failed.' >&2
+# Generate the boot artwork so the repository stays text-only.
 python3 tools/make-boot-assets.py  || echo 'WARNING: boot artwork generation failed.' >&2
 
 # Build the package list, skipping any package missing from the target release.

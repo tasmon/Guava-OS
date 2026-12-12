@@ -84,7 +84,7 @@ sp = 9
 tw = sum(d2.textlength(c, font=f2) for c in txt) + sp * (len(txt) - 1)
 x = (520 - tw) / 2
 for c in txt:
-    d2.text((x, 270), c, font=f2, fill=(255, 150, 185, 255))
+    d2.text((x, 270), c, font=f2, fill=(110, 200, 245, 255))
     x += d2.textlength(c, font=f2) + sp
 block.alpha_composite(text_center_img)
 block.save(ply + '/logo.png')
@@ -96,7 +96,7 @@ px = chunk.load()
 for xx in range(80):
     t = xx / 79
     for yy in range(5):
-        px[xx, yy] = (int(255 * (1 - t) + 140 * t), int(95 * (1 - t) + 235 * t), int(150 * (1 - t) + 170 * t), 255)
+        px[xx, yy] = (int(61 * (1 - t) + 120 * t), int(174 * (1 - t) + 220 * t), int(233 * (1 - t) + 245 * t), 255)
 m = Image.new('L', (80, 5), 0)
 ImageDraw.Draw(m).rounded_rectangle((0, 0, 79, 4), radius=2, fill=255)
 chunk.putalpha(m)
@@ -105,16 +105,15 @@ chunk.save(ply + '/chunk.png')
 # ---- GRUB theme: logo in the middle, menu below ----
 gt = BASE + '/guava/grub-theme'
 os.makedirs(gt, exist_ok=True)
-bg = gradient(1920, 1080, (20, 16, 31), (44, 22, 66))
-bg = glow(bg, 960, 420, 520, (255, 79, 134), 70)
-bg = glow(bg, 1500, 900, 420, (90, 45, 192), 60)
+bg = gradient(1920, 1080, (35, 38, 41), (27, 30, 32))
+bg = glow(bg, 960, 430, 520, (61, 174, 233), 38)
 bg = pasted(bg, logo(250), 960, 400)
 text_center(bg, 'Guava OS', 560, 64, (255, 255, 255), 0)
 bg.save(gt + '/background.png')
 for name, wd in (('select_c.png', 8), ('select_w.png', 22), ('select_e.png', 22)):
     im = Image.new('RGBA', (wd, 44), (0, 0, 0, 0))
     dd = ImageDraw.Draw(im)
-    col = (255, 79, 134, 235)
+    col = (61, 174, 233, 235)
     if name == 'select_c.png':
         dd.rectangle((0, 0, wd, 44), fill=col)
     elif name == 'select_w.png':
@@ -124,8 +123,8 @@ for name, wd in (('select_c.png', 8), ('select_w.png', 22), ('select_e.png', 22)
     im.save(gt + '/' + name)
 
 # ---- BIOS (syslinux) menu background 640x480 ----
-bios = gradient(640, 480, (20, 16, 31), (44, 22, 66))
-bios = glow(bios, 320, 150, 190, (255, 79, 134), 60)
+bios = gradient(640, 480, (35, 38, 41), (27, 30, 32))
+bios = glow(bios, 320, 150, 190, (61, 174, 233), 38)
 bios = pasted(bios, logo(120), 320, 120)
 text_center(bios, 'Guava OS', 190, 30, (255, 255, 255), 0)
 bios.save(BASE + '/guava/boot-bios.png')

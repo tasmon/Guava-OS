@@ -1,29 +1,27 @@
 <div align="center">
 
-<img src="config/includes.chroot_after_packages/usr/share/guava/logo.svg" width="120" alt="Guava OS logo">
+<img src="config/includes.chroot_after_packages/usr/share/guava/logo.svg" width="110" alt="Guava OS logo">
 
 # Guava OS
 
-**A modern, lightweight desktop OS built on KDE Plasma. Small download, runs from a USB stick on almost any 64-bit PC, and fetches everything else once you are online.**
+**A clean, modern desktop OS built on KDE Plasma. Small download, runs from a USB stick on almost any 64-bit PC, and fetches everything else once you are online.**
 
 [Download](https://github.com/tasmon/Guava-OS/releases/latest) &nbsp;|&nbsp; [Report a problem](https://github.com/tasmon/Guava-OS/issues) &nbsp;|&nbsp; info@linkcore.xyz
 
 <p>
-<a href="https://github.com/tasmon/Guava-OS/releases"><img src="https://img.shields.io/github/v/release/tasmon/Guava-OS?include_prereleases&label=release&color=ff4f7b" alt="Latest release"></a>
+<a href="https://github.com/tasmon/Guava-OS/releases"><img src="https://img.shields.io/github/v/release/tasmon/Guava-OS?include_prereleases&label=release&color=3daee9" alt="Latest release"></a>
 <img src="https://img.shields.io/badge/status-alpha-orange" alt="Alpha">
-</p>
-<p>
+<img src="https://img.shields.io/badge/desktop-KDE%20Plasma-1d99f3?logo=kde&logoColor=white" alt="KDE Plasma">
 <img src="https://img.shields.io/badge/base-Debian%2013-A81D33?logo=debian&logoColor=white" alt="Debian 13">
 <img src="https://img.shields.io/badge/kernel-Linux%206.12%20LTS-FCC624?logo=linux&logoColor=black" alt="Linux 6.12 LTS">
 <img src="https://img.shields.io/badge/arch-x86__64-5b6cff" alt="x86_64">
 <img src="https://img.shields.io/badge/Secure%20Boot-supported-2fbf71" alt="Secure Boot">
-<img src="https://img.shields.io/badge/CPU-Core%202%20Duo%20and%20newer-ff4f7b" alt="Core 2 Duo and newer">
-<img src="https://img.shields.io/badge/build%20on-GitHub%20%7C%20Linux-0078D6?logo=github&logoColor=white" alt="Build on GitHub or Linux">
+<img src="https://img.shields.io/badge/CPU-Core%202%20Duo%20and%20newer-3daee9" alt="Core 2 Duo and newer">
 </p>
 
 </div>
 
-> **Status: early alpha (0.4.0-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
+> **Status: early alpha (0.5.0-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
 
 ---
 
@@ -44,7 +42,7 @@
 13. [Troubleshooting](#troubleshooting)
 14. [FAQ](#faq)
 15. [Known limitations](#known-limitations)
-16. [Build it yourself](#build-it-yourself) (GitHub or Linux)
+16. [Build it yourself](#build-it-yourself)
 17. [Project layout and customising](#project-layout-and-customising)
 18. [Licences and trademarks](#licences-and-trademarks)
 
@@ -52,20 +50,20 @@
 
 ## What is Guava OS?
 
-Guava OS is a small, fast desktop operating system designed to feel modern and stay out of your way. It runs **KDE Plasma** with a clean taskbar at the bottom (launcher and pinned apps in the centre, tray and clock on the right), a complete System Settings app, round window buttons that actually work, and a Guava-branded boot screen, login screen and wallpapers.
+Guava OS is a small, fast desktop operating system that stays out of your way. It uses **KDE Plasma** with its standard Breeze look, so you get a familiar taskbar, a complete System Settings app and a consistent set of fonts, icons and window controls, plus a boot menu, boot screen and installer branded for Guava OS.
 
-Under the hood it is **Debian 13 "trixie"** (64-bit, Linux 6.12 LTS). That keeps it fast and stable on old computers, while giving newer hardware, including recent Wi-Fi chips, a current kernel.
+Under the hood it is **Debian 13 "trixie"** (64-bit, Linux 6.12 LTS). That keeps it stable and fast on old computers, while giving newer hardware, including recent Wi-Fi chips, a current kernel.
 
 The ISO is deliberately small. It contains only what is needed to boot, get online and use the web. Everything else is downloaded when you want it.
 
 ## Highlights
 
-- **Modern, complete desktop**: KDE Plasma with a Guava taskbar, a full-featured **System Settings** (Wi-Fi, Bluetooth, display, sound, wallpapers, power, keyboard, mouse, users, date and time, about), working window buttons, a dark theme with a Guava pink accent, and a consistent font and icon set.
-- **Guava branding everywhere**: new logo, a boot menu with the logo in the middle, a boot screen with a terminal-style status area, a branded login screen and five Guava wallpapers.
+- **A complete, standard desktop**: KDE Plasma with the default Breeze theme, taskbar, launcher and **System Settings** (Wi-Fi, Bluetooth, display, sound, appearance, power, keyboard, mouse, users, date and time, and *About This System*). You can switch between the Breeze light, dark and Twilight themes in *System Settings > Colors & Themes*.
 - **Small ISO**: only the essentials are included. Google Chrome, extra drivers and apps download once you are online.
 - **Apps are one click away**: **Discover** (Flathub and Debian) is in the taskbar. **Dolphin** (files), **Konsole** (terminal), **KWrite** (editor), **Ark** (archives), **Spectacle** (screenshots) and the **Falkon** browser are included.
 - **Google Chrome** with the Chrome Web Store, downloaded automatically on first connection.
 - **Wide Wi-Fi support**: firmware for Intel, Realtek, Atheros/Qualcomm, Broadcom, MediaTek/Ralink, Marvell and TI chips, a current kernel, and a built-in *Wi-Fi Help* tool. USB tethering from Android and iPhone works for getting online.
+- **Branded boot**: a boot menu with the logo in the middle, a boot screen with a terminal-style status area, and a branded installer.
 - **Secure Boot** support (Debian-signed shim and bootloader).
 - **Runs on old hardware**: any 64-bit Intel Core 2 Duo (2006+) or AMD64 CPU. Compressed-RAM swap, an out-of-memory guard and file indexing turned off keep 2-4 GB machines responsive.
 - **Live and private by default**: nothing is written to your drive unless you install.
@@ -76,8 +74,8 @@ The ISO is deliberately small. It contains only what is needed to boot, get onli
 2. Download `guava-os-<version>-amd64.iso` and `SHA256SUMS`.
    *If the ISO is shown as several `.part` files, download them all and join them: Linux/macOS `cat guava-os-*.iso.part* > guava-os.iso`, Windows `copy /b file.part00 + file.part01 guava-os.iso`.*
 3. Check the download is intact:
-   - **Windows (PowerShell):** `Get-FileHash .\guava-os-0.4.0-alpha-amd64.iso -Algorithm SHA256`
-   - **macOS:** `shasum -a 256 guava-os-0.4.0-alpha-amd64.iso`
+   - **Windows (PowerShell):** `Get-FileHash .\guava-os-0.5.0-alpha-amd64.iso -Algorithm SHA256`
+   - **macOS:** `shasum -a 256 guava-os-0.5.0-alpha-amd64.iso`
    - **Linux:** `sha256sum -c SHA256SUMS`
 
    The result must match the value in `SHA256SUMS`.
@@ -88,7 +86,7 @@ The ISO is deliberately small. It contains only what is needed to boot, get onli
 |---|---|---|
 | **CPU** | 64-bit x86: Intel Core 2 Duo / AMD Athlon 64 X2 | Any dual-core or better from the last 10 years |
 | **RAM** | 2 GB | 4 GB or more |
-| **Storage** | USB stick of 4 GB or more (to run live) | 20 GB free disk space (to install) |
+| **Storage** | USB stick of 8 GB or more (to run live) | 25 GB free disk space (to install) |
 | **Graphics** | Anything with basic VGA/VESA output | Intel, AMD or NVIDIA GPU with 3D support |
 | **Firmware** | BIOS (legacy) or UEFI, Secure Boot on or off | UEFI |
 | **Internet** | Optional (needed once for Chrome and extra apps) | Broadband |
@@ -108,7 +106,7 @@ Warning: this erases everything on the USB stick.
 - balenaEtcher, or in Terminal: `diskutil list`, then `diskutil unmountDisk /dev/diskN` and `sudo dd if=guava-os.iso of=/dev/rdiskN bs=4m` (replace N with your USB stick; double-check it!).
 
 **Linux**
-- `sudo dd if=guava-os-0.4.0-alpha-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync` (replace `sdX` with your stick, **not** a system disk), or use GNOME Disks > *Restore Disk Image*.
+- `sudo dd if=guava-os-0.5.0-alpha-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync` (replace `sdX` with your stick, **not** a system disk), or use KDE ISO Image Writer / GNOME Disks.
 
 ## Start your computer from the USB stick
 
@@ -128,8 +126,8 @@ Warning: this erases everything on the USB stick.
 | Anything else | try Esc, F12, F11, F10 | try Del, F2 |
 
 3. Choose the USB stick (a "UEFI:" entry on UEFI machines).
-4. The Guava boot menu appears for a few seconds. Leave it alone to start Guava OS, or pick **safe graphics** (black screen fix) or **failsafe**.
-5. A Guava boot screen shows the logo with a status area at the bottom, then the desktop appears.
+4. The Guava OS boot menu appears for a few seconds. Leave it alone to start Guava OS, or pick **safe graphics** (black screen fix) or **failsafe**.
+5. A boot screen shows the logo with a status area at the bottom, then the desktop appears.
 
 ## Secure Boot
 
@@ -145,16 +143,16 @@ Guava OS boots with **UEFI Secure Boot enabled**. It uses Debian's shim (signed 
 You are signed in automatically as **guava**. If a sign-in screen appears, the username is **guava** and the password is **live** (administrator rights without a password in the live session).
 
 **The desktop**
-- **Taskbar (bottom):** the **Guava button** (application launcher) and your pinned apps in the centre: Web Browser, Files, Terminal, Text Editor, Discover (apps) and System Settings. The system tray (Wi-Fi, Bluetooth, volume, battery) and the clock are on the right; the button at the far right shows the desktop.
-- **Application launcher:** click the Guava button or press the **Super** key. Search by typing, browse by category, and right-click the button to switch to a grid or full-screen view (*Show Alternatives*).
+- **Taskbar (bottom):** the application launcher on the left, your pinned apps next to it, and the system tray (Wi-Fi, Bluetooth, volume, battery), clock and *show desktop* button on the right.
+- **Application launcher:** click the launcher button or press the **Super** key. Search by typing or browse by category. Right-click the button and choose *Show Alternatives* for a grid or full-screen launcher.
 - **Windows:** minimize, maximize and close buttons are at the top right of every window.
-- **System Settings:** everything lives in one app with a sidebar: Wi-Fi and networking, Bluetooth, display, sound, wallpapers and appearance, notifications, power, keyboard, mouse and touchpad, default applications, users, date and time, language, and **About This System** (hardware and software details).
+- **System Settings:** one app with a sidebar for everything: Wi-Fi and networking, Bluetooth, display, sound, appearance, notifications, power, keyboard, mouse and touchpad, default applications, users, date and time, language, and **About This System** (hardware and software details).
 - **Welcome window:** shown at first sign-in with quick tips. Reopen it from the launcher (*Welcome to Guava OS*).
-- **Desktop icons:** removable drives appear in Dolphin and on the desktop; in the live session there is an **Install Guava OS** icon.
+- **Desktop icons:** in the live session there is an **Install Guava OS** icon.
 
 **Connect to the internet** - click the network icon in the taskbar, choose your Wi-Fi and enter the password. Wired connections work automatically. As soon as you are online, Google Chrome (and, on installed systems, extra firmware) downloads in the background.
 
-**Bluetooth** - tray icon or *System Settings > Bluetooth*. **Sound** - volume icon in the tray (mouse wheel changes the volume).
+**Bluetooth** - tray icon or *System Settings > Bluetooth*. **Sound** - volume icon in the tray (the mouse wheel changes the volume).
 
 **Useful shortcuts**
 
@@ -179,7 +177,7 @@ To keep the ISO small, Guava OS only includes the essentials. Everything else is
 | Text editor | **KWrite** | Syntax highlighting, tabs |
 | Archives | **Ark** | ZIP, 7z, TAR, GZ and more; right-click files in Dolphin |
 | PDFs | **Web browser** | Opens PDFs; get a dedicated reader from Discover if you prefer |
-| Settings | **System Settings** | Wi-Fi, Bluetooth, display, sound, wallpapers, keyboard, power, date and time |
+| Settings | **System Settings** | Wi-Fi, Bluetooth, display, sound, appearance, keyboard, power, date and time |
 | App store | **Discover** | Flathub and Debian apps in one place |
 | Screenshots | **Spectacle** | Print Screen |
 
@@ -193,7 +191,7 @@ Not supported: Android apps, macOS apps and Snap packages. Windows programs can 
 
 In a live session, anything you install vanishes at shutdown and uses RAM. Install Guava OS to disk before adding large programs.
 
-**Google Chrome and the Chrome Web Store.** Google does not allow Chrome to be redistributed inside other products, so Guava OS downloads the official build directly from Google on *your* computer the first time it is online (about 110 MB). If you click the Chrome icon during setup, a small window waits and Chrome opens by itself. Progress is logged to `/var/log/guava-chrome-install.log`. Once installed, Chrome updates through Google's repository together with the rest of your system. Install extensions from chromewebstore.google.com and sign in for Google Sync.
+**Google Chrome and the Chrome Web Store.** Google does not allow Chrome to be redistributed inside other products, so Guava OS downloads the official build directly from Google on *your* computer the first time it is online (about 110 MB). Until then the Web Browser icon opens Falkon. Progress is logged to `/var/log/guava-chrome-install.log`. Once installed, Chrome updates through Google's repository together with the rest of your system. Install extensions from chromewebstore.google.com and sign in for Google Sync.
 
 ## Wi-Fi, Bluetooth and other hardware
 
@@ -202,7 +200,7 @@ Guava OS uses Debian's Linux 6.12 kernel and a large set of firmware, so most Wi
 **Wi-Fi chips:** Intel (iwlwifi), Realtek (rtl8xxx, rtw88, rtw89), Atheros / Qualcomm (ath9k, ath10k, ath11k, ath12k), Broadcom (brcmfmac), MediaTek (mt76, mt79), Ralink, Marvell / Libertas and TI. Regulatory data for 5 GHz and 6 GHz is included.
 
 **If your Wi-Fi does not work**
-1. Open **Applications > Wi-Fi Help**. It shows your adapter, its driver state and firmware messages. Please send that report to info@linkcore.xyz so support can be added.
+1. Open **Wi-Fi Help** from the launcher. It shows your adapter, its driver state and firmware messages. Please send that report to info@linkcore.xyz so support can be added.
 2. Get online another way: plug in an **Ethernet** cable, or connect an **Android phone with USB tethering** (or an iPhone with Personal Hotspot over USB). Then Chrome and extra drivers download automatically.
 3. Some chips need an out-of-tree driver that cannot be shipped in the ISO (for example older Broadcom BCM43xx `wl`, or a few Realtek USB sticks). Once online you can install it from the terminal; with Secure Boot on, the driver must be signed or Secure Boot turned off.
 
@@ -230,13 +228,13 @@ If the installer fails, please open an issue with the message you saw. The live 
 
 **Live session:** changes are lost at shutdown; download the latest ISO for a newer version.
 
-**Installed system:** run `sudo apt update && sudo apt full-upgrade` in the terminal (updates the system and Chrome), and `flatpak update` for Flatpak apps.
+**Installed system:** use **Discover** (it shows updates) or run `sudo apt update && sudo apt full-upgrade` in the terminal (updates the system and Chrome), and `flatpak update` for Flatpak apps.
 
 ## Troubleshooting
 
 **The USB stick does not start** - try another USB port (USB 2.0 on old PCs), recreate the stick with Rufus in **DD Image mode** or balenaEtcher, re-verify the checksum, and see [Secure Boot](#secure-boot).
 
-**Black screen or no desktop** - at the boot menu choose *safe graphics*, or press Tab / e and add `nomodeset`.
+**Black screen or no desktop** - at the boot menu choose *safe graphics*, or press `e` and add `nomodeset`.
 
 **Google Chrome does not appear** - make sure you are online (network icon). Setup starts automatically and takes a few minutes. Check progress with `tail -f /var/log/guava-chrome-install.log`; retry with `sudo systemctl restart guava-chrome-install`. On hotel or airport Wi-Fi, sign in to the network first.
 
@@ -244,19 +242,23 @@ If the installer fails, please open an issue with the message you saw. The live 
 
 **Bluetooth will not pair** - put the device in pairing mode, toggle Bluetooth off and on, and if blocked run `rfkill unblock bluetooth`.
 
-**No sound** - open *Audio Mixer* (volume icon), check the output device (HDMI vs speakers) and mute state.
+**No sound** - click the volume icon, check the output device (HDMI vs speakers) and the mute state.
 
-**The system feels slow** - on 2 GB machines close extra tabs; zram swap is automatic. Live mode runs from the USB stick, so a USB 3.0 stick or an installed system is faster. In Chrome you can disable hardware acceleration under Settings > System.
+**The system feels slow** - on 2 GB machines close extra tabs; zram swap is automatic. Live mode runs from the USB stick, so a USB 3.0 stick or an installed system is faster. You can turn off desktop effects in *System Settings > Window Management > Desktop Effects*.
 
-**Boot screen or taskbar looks wrong** - please report it with a photo and your computer model.
+**Something looks wrong** - please report it with a photo and your computer model.
 
 ## FAQ
+
+**Why KDE Plasma?** It is polished, complete and very configurable, and it copes well with old graphics hardware. Guava OS keeps its default look so everything just works.
+
+**Can I change the look?** Yes. *System Settings > Colors & Themes* switches between Breeze light, dark and Twilight, and you can change wallpapers, icons, fonts and the taskbar to your taste.
 
 **Why is the ISO so small?** Big apps, extra drivers and documentation are not needed to boot. They are downloaded when you ask for them.
 
 **Can it run Windows programs?** Not natively. See [Software](#software-what-is-included-and-how-to-get-more) for Wine and Proton.
 
-**Does it work offline?** Yes, for everything except the browser and downloads.
+**Does it work offline?** Yes, for everything except downloads. The built-in Falkon browser works offline-first; Chrome needs one internet connection to install.
 
 **What is the live password?** `live`. The live user has administrator rights in the live session only. Set your own password when you install.
 
@@ -272,25 +274,27 @@ If the installer fails, please open an issue with the message you saw. The live 
 - 32-bit-only CPUs are not supported.
 - The boot screen status lines show system messages when available and short phase labels otherwise.
 
-**Roadmap:** persistence, more languages, installer hardening, a dark mode toggle and more wallpaper packs.
+**Roadmap:** persistence, more languages, installer hardening and more polish.
 
 ## Build it yourself
 
-Guava OS is built with Debian's `live-build` and fully scripted. You can build the ISO yourself on GitHub (automatic) or on Linux. A build takes roughly 30-90 minutes.
+Guava OS is built with Debian's `live-build` and fully scripted. A build takes roughly 10-60 minutes.
 
 ### Build on GitHub (automatic)
 
-The *Build Guava OS ISO* workflow (`.github/workflows/build.yml`) builds the ISO and publishes it to Releases **only when you ask for it**: either change the `VERSION` file and push (for example `0.3.1-alpha`), or open the *Actions* tab > *Build Guava OS ISO* > *Run workflow*. Ordinary pushes (README edits and so on) do not start a build.
+The *Build Guava OS ISO* workflow (`.github/workflows/build.yml`) builds the ISO and publishes it to Releases **only when you ask for it**: either change the `VERSION` file and push (for example `0.5.1-alpha`), or open the *Actions* tab > *Build Guava OS ISO* > *Run workflow*. Ordinary pushes (README edits and so on) do not start a build. If publishing the release fails, the finished ISO is still attached to the run as an artifact for 3 days.
+
+The release step needs *Settings > Actions > General > Workflow permissions* set to **Read and write permissions**.
 
 ### Build on Linux
 
-You need Debian 13 (a real install, a VM, or a `debian:trixie` container run with `--privileged`), root access, about 20 GB free disk space and an internet connection (the theme and icons are fetched from GitHub during the build).
+You need Debian 13 (a real install, a VM, or a `debian:trixie` container run with `--privileged`), root access, about 20 GB free disk space and an internet connection.
 
 ```
 sudo apt update
 sudo apt install apt-utils live-build debootstrap squashfs-tools xorriso mtools dosfstools \
   syslinux syslinux-common isolinux grub-pc-bin grub-efi-amd64-bin librsvg2-bin curl binutils \
-  python3 python3-numpy python3-scipy python3-pil python3-cairosvg fonts-inter debian-archive-keyring
+  python3 python3-numpy python3-scipy python3-pil python3-cairosvg fonts-inter fonts-dejavu-core debian-archive-keyring
 git clone https://github.com/tasmon/Guava-OS.git
 cd Guava-OS
 sudo ./build.sh
@@ -304,22 +308,20 @@ The finished ISO and its checksum land in `out/`. In `build.log`, look for `Secu
 
 ```
 build.sh                         one-command build (Linux)
-VERSION                          release version
+VERSION                          release version (changing it starts a GitHub build)
 packages.txt                     every package in the image (edit this to add or remove software)
 auto/config                      live-build settings (kernel, bootloader, compression)
-config/hooks/live/               theme build, branding, desktop, Secure Boot and boot-menu scripts
+config/hooks/live/               branding, boot-menu and Secure Boot scripts
 config/includes.chroot_after_packages/
-  etc/                           Chrome policy, login screen, zram, Chrome installer service
-  usr/share/guava/               start page, logo, boot-menu background
-  usr/share/guava/skel-config/   default desktop settings for new users (theme, fonts, window buttons)
-  usr/share/plasma/look-and-feel/org.guava.os/   taskbar layout, splash screen and defaults
+  etc/                           Chrome policy, zram settings, Chrome installer service
+  usr/share/guava/               logo, installer and boot artwork, default settings for new users
   usr/share/plymouth/themes/guava/   boot screen theme
-  usr/local/bin/, usr/local/sbin/    Guava Settings, launcher and helper scripts
-tools/                           generators for wallpapers, window theme and boot images; package filter
-.github/workflows/build.yml      automatic ISO build and release
+  usr/local/bin/, usr/local/sbin/    Guava helper scripts
+tools/                           boot artwork generator and package-list filter
+.github/workflows/build.yml      ISO build and release
 ```
 
-Common tweaks: edit `packages.txt`; change the taskbar layout and pinned apps in `usr/share/plasma/look-and-feel/org.guava.os/contents/layouts/org.kde.plasma.desktop-layout.js`; change colours, fonts and window buttons in `usr/share/guava/skel-config/`; make new wallpapers with `tools/make-wallpapers.py` and boot artwork with `tools/make-boot-assets.py`.
+Common tweaks: edit `packages.txt`; change defaults for new users in `usr/share/guava/skel-config/`; regenerate boot artwork with `tools/make-boot-assets.py`.
 
 Contributions and bug reports are welcome through [Issues](https://github.com/tasmon/Guava-OS/issues).
 

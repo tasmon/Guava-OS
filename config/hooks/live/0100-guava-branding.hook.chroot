@@ -51,26 +51,16 @@ cp /usr/share/guava/logo-256.png /usr/share/icons/hicolor/256x256/apps/guava-os.
 mkdir -p /etc/skel/.config
 cp -a /usr/share/guava/skel-config/. /etc/skel/.config/
 
-# ---- Login screen (SDDM) ----
+# ---- Login screen (SDDM): the standard Breeze theme ----
 mkdir -p /etc/sddm.conf.d
 cat > /etc/sddm.conf.d/10-guava.conf <<'EOF'
 [Theme]
 Current=breeze
 CursorTheme=breeze_cursors
-Font=Inter,10,-1,5,50,0,0,0,0,0
 
 [General]
 Numlock=on
 EOF
-for t in /usr/share/sddm/themes/breeze /usr/share/sddm/themes/debian-breeze; do
-  if [ -d "$t" ]; then
-    cat > "$t/theme.conf.user" <<'EOF'
-[General]
-type=image
-background=/usr/share/wallpapers/Guava-Pink/contents/images/2560x1440.jpg
-EOF
-  fi
-done
 
 # ---- Browser, Wi-Fi help and welcome launchers ----
 chmod +x /usr/local/bin/guava-browser /usr/local/bin/guava-welcome /usr/local/bin/guava-wifi-help /usr/local/sbin/guava-chrome-install /usr/local/sbin/guava-live-autologin

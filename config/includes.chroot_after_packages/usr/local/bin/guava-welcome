@@ -11,7 +11,7 @@ kdialog --title 'Welcome to Guava OS' --icon guava-os --yes-label 'Get started' 
 <p><b>Alpha $V</b> - thank you for testing!</p>
 <p><b>Get online:</b> use the network icon in the taskbar. Google Chrome and extra drivers download automatically once you are connected.</p>
 <p><b>Get apps:</b> open <i>Discover</i> in the taskbar - thousands of apps from Flathub and Debian.</p>
-<p><b>Settings:</b> open <i>System Settings</i> for Wi-Fi, display, sound, wallpapers and more.</p>
+<p><b>Settings:</b> open <i>System Settings</i> for Wi-Fi, display, sound, appearance and more.</p>
 <p><b>Wi-Fi trouble?</b> Open <i>Wi-Fi Help</i> from the Applications menu.</p>
 <p>This is an early alpha, so please tell us what breaks:<br><b>info@linkcore.xyz</b> - linkcore.xyz<br>Created by Tasmon Islam</p>"
 rc=$?

@@ -1,6 +1,0 @@
-[Daemon]
-Autolock=false
-LockOnResume=true
-
-[Greeter][Wallpaper][org.kde.image][General]
-Image=file:///usr/share/wallpapers/Guava-Pink/contents/images/2560x1440.jpg
