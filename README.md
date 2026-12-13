@@ -338,6 +338,8 @@ Contributions and bug reports are welcome through [Issues](https://github.com/ta
 
 <div align="center">
 
+Enjoying Guava OS? Your donation helps support ongoing development and maintenance: [Make a donation](https://www.linkcore.xyz/make-a-donation).
+
 **Support:** [info@linkcore.xyz](mailto:info@linkcore.xyz) &nbsp;|&nbsp; **Website:** [linkcore.xyz](https://linkcore.xyz)
 
 Guava OS &mdash; created by **Tasmon Islam**
