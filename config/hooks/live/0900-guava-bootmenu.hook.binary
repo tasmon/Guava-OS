@@ -20,6 +20,7 @@ echo "Guava OS: using project directory $(pwd)"
 
 V=$(cat VERSION 2>/dev/null || echo alpha)
 APPEND='boot=live components quiet splash loglevel=3 vt.global_cursor_default=0 systemd.show_status=false username=guava user-fullname=Guava hostname=guava-os locales=en_US.UTF-8 keyboard-layouts=us'
+APPEND_V='boot=live components username=guava user-fullname=Guava hostname=guava-os locales=en_US.UTF-8 keyboard-layouts=us'
 ART=config/includes.chroot_after_packages/usr/share/guava
 
 K=$(find binary/live -maxdepth 1 -name 'vmlinuz*' 2>/dev/null | sort | tail -n1 | sed 's|.*/||')
@@ -112,12 +113,16 @@ EOF
     echo "  linux /live/$K $APPEND"
     echo "  initrd /live/$I"
     echo '}'
+    echo "menuentry 'Guava OS $V (show boot messages)' {"
+    echo "  linux /live/$K $APPEND_V"
+    echo "  initrd /live/$I"
+    echo '}'
     echo "menuentry 'Guava OS $V (safe graphics)' {"
-    echo "  linux /live/$K $APPEND nomodeset"
+    echo "  linux /live/$K $APPEND_V nomodeset"
     echo "  initrd /live/$I"
     echo '}'
     echo "menuentry 'Guava OS $V (failsafe)' {"
-    echo "  linux /live/$K $APPEND noapic noapm nodma nomce nolapic nosmp vga=normal nomodeset"
+    echo "  linux /live/$K $APPEND_V noapic noapm nodma nomce nolapic nosmp vga=normal nomodeset"
     echo "  initrd /live/$I"
     echo '}'
   } > binary/boot/grub/grub.cfg
@@ -157,15 +162,20 @@ LABEL guava
   KERNEL /live/$K
   APPEND initrd=/live/$I $APPEND
 
+LABEL verbose
+  MENU LABEL Guava OS $V (show boot messages)
+  KERNEL /live/$K
+  APPEND initrd=/live/$I $APPEND_V
+
 LABEL safe
   MENU LABEL Guava OS $V (safe graphics)
   KERNEL /live/$K
-  APPEND initrd=/live/$I $APPEND nomodeset
+  APPEND initrd=/live/$I $APPEND_V nomodeset
 
 LABEL failsafe
   MENU LABEL Guava OS $V (failsafe)
   KERNEL /live/$K
-  APPEND initrd=/live/$I $APPEND noapic noapm nodma nomce nolapic nosmp vga=normal nomodeset
+  APPEND initrd=/live/$I $APPEND_V noapic noapm nodma nomce nolapic nosmp vga=normal nomodeset
 EOF
   echo 'Guava OS: syslinux menu written.'
 else
