@@ -107,8 +107,8 @@ gt = BASE + '/guava/grub-theme'
 os.makedirs(gt, exist_ok=True)
 bg = gradient(1920, 1080, (35, 38, 41), (27, 30, 32))
 bg = glow(bg, 960, 430, 520, (61, 174, 233), 38)
-bg = pasted(bg, logo(250), 960, 400)
-text_center(bg, 'Guava OS', 560, 64, (255, 255, 255), 0)
+bg = pasted(bg, logo(300), 960, 400)
+text_center(bg, "Guava OS", 590, 64, (255, 255, 255), 0)
 bg.save(gt + '/background.png')
 for name, wd in (('select_c.png', 8), ('select_w.png', 22), ('select_e.png', 22)):
     im = Image.new('RGBA', (wd, 44), (0, 0, 0, 0))
