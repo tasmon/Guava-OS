@@ -4,11 +4,10 @@
 Needs: pillow, cairosvg (and the Inter font; falls back to DejaVu).
 """
 import io, os, sys
-import cairosvg
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 BASE = 'config/includes.chroot_after_packages/usr/share'
-LOGO = BASE + '/guava/logo.svg'
+LOGO = BASE + '/guava/logo.png'
 FONTS = ['/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', '/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf',
          '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
 
@@ -21,8 +20,8 @@ def font(size):
 
 
 def logo(px):
-    png = cairosvg.svg2png(url=LOGO, output_width=px, output_height=px)
-    return Image.open(io.BytesIO(png)).convert('RGBA')
+    im = Image.open(LOGO).convert('RGBA')
+    return im.resize((px, px), Image.LANCZOS)
 
 
 def gradient(w, h, top, bottom):
@@ -63,9 +62,13 @@ def pasted(img, im, cx, cy):
     return img.convert('RGB')
 
 
-# ---- logo PNGs used by the installer and icons ----
+# ---- logo PNGs used by the installer and icon theme ----
 logo(256).save(BASE + '/guava/logo-256.png')
 logo(512).save(BASE + '/guava/logo-512.png')
+for sz in (16, 22, 24, 32, 48, 64, 96, 128, 256, 512):
+    d = '%s/icons/hicolor/%dx%d/apps' % (BASE, sz, sz)
+    os.makedirs(d, exist_ok=True)
+    logo(sz).save(d + '/guava-os.png')
 
 # ---- Plymouth (transparent logo block + progress bar pieces) ----
 ply = BASE + '/plymouth/themes/guava'

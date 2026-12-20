@@ -41,11 +41,30 @@ echo 'en_US.UTF-8 UTF-8' > /etc/locale.gen
 locale-gen
 update-locale LANG=en_US.UTF-8
 
-# ---- Logo as an icon ----
-mkdir -p /usr/share/pixmaps /usr/share/icons/hicolor/scalable/apps /usr/share/icons/hicolor/256x256/apps
-cp /usr/share/guava/logo.svg /usr/share/pixmaps/guava-os.svg
-cp /usr/share/guava/logo.svg /usr/share/icons/hicolor/scalable/apps/guava-os.svg
-cp /usr/share/guava/logo-256.png /usr/share/icons/hicolor/256x256/apps/guava-os.png 2>/dev/null || true
+# ---- Logo as an icon (the icon-theme sizes are generated at build time) ----
+mkdir -p /usr/share/pixmaps
+cp /usr/share/guava/logo-256.png /usr/share/pixmaps/guava-os.png
+
+# ---- Start button: use the Guava logo ----
+for f in $(grep -rl 'org.kde.plasma.kickoff' /usr/share/plasma/layout-templates 2>/dev/null); do
+  if grep -q 'kickoff.writeConfig("global"' "$f"; then
+    sed -i '/kickoff.writeConfig("global"/a kickoff.currentConfigGroup = ["General"]\nkickoff.writeConfig("icon", "guava-os")' "$f" || true
+  fi
+done
+# Safety net: if the layout is not used, the stock start-button icon names show the Guava logo too.
+for d in /usr/share/icons/breeze /usr/share/icons/breeze-dark; do
+  for f in $(find "$d" -name 'start-here-kde*' 2>/dev/null); do
+    cp /usr/share/guava/logo-256.png "${f%.*}.png" 2>/dev/null || true
+    case "$f" in *.svg) rm -f "$f" ;; esac
+  done
+done
+
+# ---- Default wallpaper: Guava Waves (all four Guava wallpapers are in the wallpaper chooser) ----
+for f in /usr/share/plasma/look-and-feel/org.kde.breeze*.desktop/contents/defaults; do
+  if [ -f "$f" ]; then
+    sed -i 's/^Image=.*/Image=Guava-Waves/' "$f" || true
+  fi
+done
 
 # ---- Default settings for every new user (copied from a visible folder) ----
 mkdir -p /etc/skel/.config
@@ -61,6 +80,15 @@ CursorTheme=breeze_cursors
 [General]
 Numlock=on
 EOF
+for t in /usr/share/sddm/themes/breeze /usr/share/sddm/themes/debian-breeze; do
+  if [ -d "$t" ]; then
+    cat > "$t/theme.conf.user" <<'EOF'
+[General]
+type=image
+background=/usr/share/wallpapers/Guava-Waves/contents/images/3840x2160.jpg
+EOF
+  fi
+done
 
 # ---- Browser, Wi-Fi help and welcome launchers ----
 chmod +x /usr/local/bin/guava-browser /usr/local/bin/guava-welcome /usr/local/bin/guava-wifi-help /usr/local/sbin/guava-chrome-install /usr/local/sbin/guava-live-autologin
@@ -124,6 +152,14 @@ for f in /usr/share/applications/org.kde.falkon.desktop /usr/share/applications/
     sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' "$f" || true
   fi
 done
+
+# ---- Browsers: only Falkon (built in) and Google Chrome (downloaded) ----
+for p in konqueror epiphany-browser firefox-esr firefox chromium chromium-common midori qutebrowser lynx w3m links2 elinks; do
+  if dpkg -s "$p" >/dev/null 2>&1; then
+    apt-get purge -y "$p" || true
+  fi
+done
+rm -f /usr/share/applications/org.kde.konqueror.desktop /usr/share/applications/firefox*.desktop /usr/share/applications/chromium.desktop 2>/dev/null || true
 
 # ---- Flatpak + Flathub (apps are downloaded on demand) ----
 mkdir -p /etc/flatpak/remotes.d

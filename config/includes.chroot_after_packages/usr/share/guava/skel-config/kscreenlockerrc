@@ -1,0 +1,6 @@
+[Daemon]
+Autolock=false
+LockOnResume=true
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/Guava-Waves/contents/images/3840x2160.jpg

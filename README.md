@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="config/includes.chroot_after_packages/usr/share/guava/logo.svg" width="110" alt="Guava OS logo">
+<img src="config/includes.chroot_after_packages/usr/share/guava/logo.png" width="110" alt="Guava OS logo">
 
 # Guava OS
 
@@ -59,9 +59,10 @@ The ISO is deliberately small. It contains only what is needed to boot, get onli
 ## Highlights
 
 - **A complete, standard desktop**: KDE Plasma with the default Breeze theme, taskbar, launcher and **System Settings** (Wi-Fi, Bluetooth, display, sound, appearance, power, keyboard, mouse, users, date and time, and *About This System*). You can switch between the Breeze light, dark and Twilight themes in *System Settings > Colors & Themes*.
+- **Guava look**: the Guava logo on the Start button, four Guava wallpapers (Waves is the default; also Split, Leaves and Soft) and matching boot menu, boot screen and installer artwork.
 - **Small ISO**: only the essentials are included. Google Chrome, extra drivers and apps download once you are online.
 - **Apps are one click away**: **Discover** (Flathub and Debian) is in the taskbar. **Dolphin** (files), **Konsole** (terminal), **KWrite** (editor), **Ark** (archives), **Spectacle** (screenshots) and the **Falkon** browser are included.
-- **Google Chrome** with the Chrome Web Store, downloaded automatically on first connection.
+- **Two browsers only**: the small built-in **Falkon**, and **Google Chrome** with the Chrome Web Store, downloaded automatically on first connection. No other browsers are installed.
 - **Wide Wi-Fi support**: firmware for Intel, Realtek, Atheros/Qualcomm, Broadcom, MediaTek/Ralink, Marvell and TI chips, a current kernel, and a built-in *Wi-Fi Help* tool. USB tethering from Android and iPhone works for getting online.
 - **Branded boot**: a boot menu with the logo in the middle, a boot screen with a terminal-style status area, and a branded installer.
 - **Secure Boot** support (Debian-signed shim and bootloader).
@@ -252,7 +253,7 @@ If the installer fails, please open an issue with the message you saw. The live 
 
 **Why KDE Plasma?** It is polished, complete and very configurable, and it copes well with old graphics hardware. Guava OS keeps its default look so everything just works.
 
-**Can I change the look?** Yes. *System Settings > Colors & Themes* switches between Breeze light, dark and Twilight, and you can change wallpapers, icons, fonts and the taskbar to your taste.
+**Can I change the look?** Yes. *System Settings > Colors & Themes* switches between Breeze light, dark and Twilight, and you can change wallpapers (the four Guava wallpapers are in the chooser), icons, fonts and the taskbar to your taste.
 
 **Why is the ISO so small?** Big apps, extra drivers and documentation are not needed to boot. They are downloaded when you ask for them.
 
@@ -321,7 +322,7 @@ tools/                           boot artwork generator and package-list filter
 .github/workflows/build.yml      ISO build and release
 ```
 
-Common tweaks: edit `packages.txt`; change defaults for new users in `usr/share/guava/skel-config/`; regenerate boot artwork with `tools/make-boot-assets.py`.
+Common tweaks: edit `packages.txt`; change defaults for new users in `usr/share/guava/skel-config/`; regenerate boot artwork and icon sizes from `usr/share/guava/logo.png` with `tools/make-boot-assets.py`; the Guava wallpapers are in `usr/share/wallpapers/`.
 
 Contributions and bug reports are welcome through [Issues](https://github.com/tasmon/Guava-OS/issues).
 
