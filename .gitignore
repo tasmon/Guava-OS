@@ -22,3 +22,4 @@ build.log
 /config/includes.chroot_after_packages/usr/share/guava/grub-theme/
 /config/includes.chroot_after_packages/usr/share/guava/boot-bios.png
 /config/includes.chroot_after_packages/usr/share/guava/logo-512.png
+/config/includes.chroot_after_packages/usr/share/icons/
