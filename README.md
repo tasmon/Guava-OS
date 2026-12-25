@@ -59,17 +59,27 @@ The ISO is deliberately small. It contains only what is needed to boot, get onli
 
 ## Screenshots
 
-Screenshots from Guava OS 0.5.2-alpha, installed on a UEFI virtual machine:
+Screenshots from Guava OS 0.5.2-alpha, installed on a UEFI virtual machine.
 
-| Desktop | Start menu |
-|---|---|
-| ![Desktop](docs/screenshots/desktop.png) | ![Start menu](docs/screenshots/launcher.png) |
-| **Welcome window** | **Dolphin file manager** |
-| ![Welcome window](docs/screenshots/welcome.png) | ![Dolphin file manager](docs/screenshots/files.png) |
+**Desktop**
+
+![Desktop](docs/screenshots/desktop.png)
+
+**Start menu**
+
+![Start menu](docs/screenshots/launcher.png)
+
+**Welcome window**
+
+![Welcome window](docs/screenshots/welcome.png)
+
+**Dolphin file manager**
+
+![Dolphin file manager](docs/screenshots/files.png)
+
+**Sign-in screen**
 
 ![Sign-in screen](docs/screenshots/login.png)
-
-*Sign-in screen.*
 
 ## Highlights
 
