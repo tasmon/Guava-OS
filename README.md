@@ -21,7 +21,7 @@
 
 </div>
 
-> **Status: early alpha (0.5.1-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
+> **Status: early alpha (0.5.2-alpha).** Guava OS is a live system: you can try it without touching your hard drive. The disk installer is a *preview*. Please report anything that does not work on your hardware.
 
 ---
 
@@ -75,8 +75,8 @@ The ISO is deliberately small. It contains only what is needed to boot, get onli
 2. Download `guava-os-<version>-amd64.iso` and `SHA256SUMS`.
    *If the ISO is shown as several `.part` files, download them all and join them: Linux/macOS `cat guava-os-*.iso.part* > guava-os.iso`, Windows `copy /b file.part00 + file.part01 guava-os.iso`.*
 3. Check the download is intact:
-   - **Windows (PowerShell):** `Get-FileHash .\guava-os-0.5.1-alpha-amd64.iso -Algorithm SHA256`
-   - **macOS:** `shasum -a 256 guava-os-0.5.1-alpha-amd64.iso`
+   - **Windows (PowerShell):** `Get-FileHash .\guava-os-0.5.2-alpha-amd64.iso -Algorithm SHA256`
+   - **macOS:** `shasum -a 256 guava-os-0.5.2-alpha-amd64.iso`
    - **Linux:** `sha256sum -c SHA256SUMS`
 
    The result must match the value in `SHA256SUMS`.
@@ -107,7 +107,7 @@ Warning: this erases everything on the USB stick.
 - balenaEtcher, or in Terminal: `diskutil list`, then `diskutil unmountDisk /dev/diskN` and `sudo dd if=guava-os.iso of=/dev/rdiskN bs=4m` (replace N with your USB stick; double-check it!).
 
 **Linux**
-- `sudo dd if=guava-os-0.5.1-alpha-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync` (replace `sdX` with your stick, **not** a system disk), or use KDE ISO Image Writer / GNOME Disks.
+- `sudo dd if=guava-os-0.5.2-alpha-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync` (replace `sdX` with your stick, **not** a system disk), or use KDE ISO Image Writer / GNOME Disks.
 
 ## Start your computer from the USB stick
 
@@ -283,7 +283,7 @@ Guava OS is built with Debian's `live-build` and fully scripted. A build takes r
 
 ### Build on GitHub (automatic)
 
-The *Build Guava OS ISO* workflow (`.github/workflows/build.yml`) builds the ISO and publishes it to Releases **only when you ask for it**: either change the `VERSION` file and push (for example `0.5.1-alpha`), or open the *Actions* tab > *Build Guava OS ISO* > *Run workflow*. Ordinary pushes (README edits and so on) do not start a build. If publishing the release fails, the finished ISO is still attached to the run as an artifact for 3 days.
+The *Build Guava OS ISO* workflow (`.github/workflows/build.yml`) builds the ISO and publishes it to Releases **only when you ask for it**: either change the `VERSION` file and push (for example `0.5.2-alpha`), or open the *Actions* tab > *Build Guava OS ISO* > *Run workflow*. Ordinary pushes (README edits and so on) do not start a build. If publishing the release fails, the finished ISO is still attached to the run as an artifact for 3 days.
 
 The release step needs *Settings > Actions > General > Workflow permissions* set to **Read and write permissions**.
 
