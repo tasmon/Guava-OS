@@ -28,23 +28,24 @@
 ## Contents
 
 1. [What is Guava OS?](#what-is-guava-os)
-2. [Highlights](#highlights)
-3. [Download and verify](#download-and-verify)
-4. [System requirements](#system-requirements)
-5. [Make a bootable USB stick](#make-a-bootable-usb-stick)
-6. [Start your computer from the USB stick](#start-your-computer-from-the-usb-stick)
-7. [Secure Boot](#secure-boot)
-8. [Your first five minutes](#your-first-five-minutes)
-9. [Software: what is included and how to get more](#software-what-is-included-and-how-to-get-more)
-10. [Wi-Fi, Bluetooth and other hardware](#wi-fi-bluetooth-and-other-hardware)
-11. [Installing to your hard drive (preview)](#installing-to-your-hard-drive-preview)
-12. [Updating](#updating)
-13. [Troubleshooting](#troubleshooting)
-14. [FAQ](#faq)
-15. [Known limitations](#known-limitations)
-16. [Build it yourself](#build-it-yourself)
-17. [Project layout and customising](#project-layout-and-customising)
-18. [Licences and trademarks](#licences-and-trademarks)
+2. [Screenshots](#screenshots)
+3. [Highlights](#highlights)
+4. [Download and verify](#download-and-verify)
+5. [System requirements](#system-requirements)
+6. [Make a bootable USB stick](#make-a-bootable-usb-stick)
+7. [Start your computer from the USB stick](#start-your-computer-from-the-usb-stick)
+8. [Secure Boot](#secure-boot)
+9. [Your first five minutes](#your-first-five-minutes)
+10. [Software: what is included and how to get more](#software-what-is-included-and-how-to-get-more)
+11. [Wi-Fi, Bluetooth and other hardware](#wi-fi-bluetooth-and-other-hardware)
+12. [Installing to your hard drive (preview)](#installing-to-your-hard-drive-preview)
+13. [Updating](#updating)
+14. [Troubleshooting](#troubleshooting)
+15. [FAQ](#faq)
+16. [Known limitations](#known-limitations)
+17. [Build it yourself](#build-it-yourself)
+18. [Project layout and customising](#project-layout-and-customising)
+19. [Licences and trademarks](#licences-and-trademarks)
 
 ---
 
@@ -55,6 +56,20 @@ Guava OS is a small, fast desktop operating system that stays out of your way. I
 Under the hood it is **Debian 13 "trixie"** (64-bit, Linux 6.12 LTS). That keeps it stable and fast on old computers, while giving newer hardware, including recent Wi-Fi chips, a current kernel.
 
 The ISO is deliberately small. It contains only what is needed to boot, get online and use the web. Everything else is downloaded when you want it.
+
+## Screenshots
+
+Screenshots from Guava OS 0.5.2-alpha, installed on a UEFI virtual machine:
+
+| Desktop | Start menu |
+|---|---|
+| ![Desktop](docs/screenshots/desktop.png) | ![Start menu](docs/screenshots/launcher.png) |
+| **Welcome window** | **Dolphin file manager** |
+| ![Welcome window](docs/screenshots/welcome.png) | ![Dolphin file manager](docs/screenshots/files.png) |
+
+![Sign-in screen](docs/screenshots/login.png)
+
+*Sign-in screen.*
 
 ## Highlights
 
