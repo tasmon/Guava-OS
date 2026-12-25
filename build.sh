@@ -14,7 +14,7 @@ OVERLAY=config/includes.chroot_after_packages
 SUITE=trixie
 
 # Make sure scripts are executable (zip/web uploads can drop the executable bit).
-chmod +x auto/config auto/clean config/hooks/live/*.hook.* $OVERLAY/usr/local/bin/* $OVERLAY/usr/local/sbin/* tools/*.py 2>/dev/null || true
+chmod +x auto/config auto/clean config/hooks/live/*.hook.* $OVERLAY/usr/local/bin/* $OVERLAY/usr/local/sbin/* $OVERLAY/usr/share/calamares/helpers/* tools/*.py 2>/dev/null || true
 
 # Bake the version number into the image.
 mkdir -p $OVERLAY/usr/share/guava

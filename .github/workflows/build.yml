@@ -82,7 +82,7 @@ jobs:
         with:
           tag_name: v${{ steps.pkg.outputs.version }}
           name: Guava OS ${{ steps.pkg.outputs.version }}
-          prerelease: true
+          prerelease: false
           body_path: out/RELEASE_NOTES.md
           target_commitish: ${{ github.sha }}
           fail_on_unmatched_files: true

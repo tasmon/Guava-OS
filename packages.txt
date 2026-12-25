@@ -34,6 +34,7 @@ htop
 pciutils
 usbutils
 earlyoom
+zstd
 systemd-zram-generator
 cracklib-runtime
 wamerican
