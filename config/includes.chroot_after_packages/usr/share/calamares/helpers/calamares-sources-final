@@ -1,0 +1,31 @@
+#!/bin/sh
+# Guava OS - replaces Debian's calamares-sources-final helper.
+# Writes the APT sources of the installed system (same archive areas as the
+# live system, so contrib, non-free and non-free-firmware stay available).
+
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+if [ -z "$CHROOT" ] || [ ! -d "$CHROOT" ]; then
+    echo 'calamares-sources-final: target mount point not found' >&2
+    exit 1
+fi
+
+RELEASE="trixie"
+
+mkdir -p "$CHROOT/etc/apt/sources.list.d"
+cat > "$CHROOT/etc/apt/sources.list" << EOF
+# See https://wiki.debian.org/SourcesList for more information.
+deb http://deb.debian.org/debian $RELEASE main contrib non-free non-free-firmware
+#deb-src http://deb.debian.org/debian $RELEASE main contrib non-free non-free-firmware
+
+deb http://deb.debian.org/debian $RELEASE-updates main contrib non-free non-free-firmware
+#deb-src http://deb.debian.org/debian $RELEASE-updates main contrib non-free non-free-firmware
+
+deb http://security.debian.org/debian-security $RELEASE-security main contrib non-free non-free-firmware
+#deb-src http://security.debian.org/debian-security $RELEASE-security main contrib non-free non-free-firmware
+EOF
+
+# Live-session leftovers, if any.
+rm -f "$CHROOT/etc/apt/sources.list.d/base.list" \
+      "$CHROOT/etc/apt/sources.list.d/debian-live-media.list"
+
+exit 0

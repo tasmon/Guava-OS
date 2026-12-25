@@ -1,0 +1,12 @@
+#!/bin/sh
+# Guava OS - replaces Debian's calamares-sources-media helper.
+#
+# Debian's live ISO carries a local Debian package repository, and its helper
+# mounts the live medium into the target and runs "apt-get update" against it.
+# The Guava OS ISO is built without that repository, so that apt-get update
+# always failed and stopped the installer (module "sources-media").
+# Guava OS does not need packages from the medium: everything the installer
+# needs is in the image, so there is nothing to mount or update here.
+# The same helper is called with "-u" by the "sources-media-unmount" module.
+
+exit 0

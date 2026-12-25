@@ -91,7 +91,7 @@ EOF
 done
 
 # ---- Browser, Wi-Fi help and welcome launchers ----
-chmod +x /usr/local/bin/guava-browser /usr/local/bin/guava-welcome /usr/local/bin/guava-wifi-help /usr/local/sbin/guava-chrome-install /usr/local/sbin/guava-live-autologin
+chmod +x /usr/local/bin/guava-browser /usr/local/bin/guava-welcome /usr/local/bin/guava-wifi-help /usr/local/sbin/guava-chrome-install /usr/local/sbin/guava-live-autologin /usr/share/calamares/helpers/calamares-*
 update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/local/bin/guava-browser 300 || true
 update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/local/bin/guava-browser 300 || true
 systemctl enable guava-chrome-install.service
@@ -131,20 +131,8 @@ Icon=guava-os
 Categories=System;
 EOF
 
-cat > /usr/share/applications/guava-install.desktop <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=Install Guava OS
-Comment=Install Guava OS on this computer (preview)
-Exec=sh -c 'sudo -E calamares'
-TryExec=/usr/bin/calamares
-Icon=guava-os
-Categories=System;
-EOF
-
-mkdir -p /etc/skel/Desktop
-cp /usr/share/applications/guava-install.desktop /etc/skel/Desktop/
-chmod +x /etc/skel/Desktop/guava-install.desktop
+# The "Install Guava OS" desktop icon is created only in the live session by
+# guava-live-autologin, so an installed system does not offer the live installer.
 
 # Show one web browser entry: ours (it opens Chrome once installed, otherwise Falkon).
 for f in /usr/share/applications/org.kde.falkon.desktop /usr/share/applications/falkon.desktop; do
@@ -184,6 +172,8 @@ if [ -n "$BD" ]; then
     sed -i -e 's/Debian GNU\/Linux/Guava OS/g' -e 's/Debian/Guava OS/g' "$D" || true
     sed -i -E 's#^componentName:.*#componentName:  guava#' "$D" || true
     sed -i -E 's#^( *productUrl:).*#\1 https://linkcore.xyz#; s#^( *supportUrl:).*#\1 mailto:info@linkcore.xyz#; s#^( *knownIssuesUrl:).*#\1 https://github.com/tasmon/Guava-OS/issues#; s#^( *releaseNotesUrl:).*#\1 https://github.com/tasmon/Guava-OS/releases#' "$D" || true
+    sed -i -E "s#^( *version:).*#\1 $GV#; s#^( *shortVersion:).*#\1 $GV#; s#^( *versionedName:).*#\1 Guava OS $GV#; s#^( *shortVersionedName:).*#\1 Guava OS $GV#; s#^( *donateUrl:).*#\1 https://linkcore.xyz#" "$D" || true
+    sed -i 's/Welcome to Debian GNU\/Linux\./Welcome to Guava OS./' "$DST/show.qml" 2>/dev/null || true
     for img in $(grep -oE '"[^"]+\.png"' "$D" | tr -d '"' | sort -u); do
       case "$img" in
         slide*|*slideshow*) ;;

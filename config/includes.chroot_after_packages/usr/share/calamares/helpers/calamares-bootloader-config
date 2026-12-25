@@ -1,0 +1,55 @@
+#!/bin/bash
+# Guava OS - replaces Debian's calamares-bootloader-config helper.
+#
+# Debian's helper runs "apt-get install grub-efi / grub-pc" in the target. That
+# needs a working APT source, so the installation failed offline, and it is not
+# needed here: the image already has grub-pc-bin, grub-efi-amd64-bin,
+# grub-efi-amd64-signed and shim-signed. It also assumed the grub packages had
+# created /etc/default/grub and /boot/grub, which never happens when APT cannot
+# install them, so "update-grub" failed at the very end of the install.
+#
+# The bootloader module of Calamares installs GRUB and writes grub.cfg later;
+# this helper only prepares /etc/default/grub and the GRUB directory.
+
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+if [ -z "$CHROOT" ] || [ ! -d "$CHROOT" ]; then
+    echo 'calamares-bootloader-config: target mount point not found' >&2
+    exit 1
+fi
+
+# GRUB modules for this firmware type (already in the image).
+if [ -d /sys/firmware/efi/efivars ]; then
+    MODDIR="$CHROOT/usr/lib/grub/x86_64-efi"
+    PKG="grub-efi-amd64-bin"
+else
+    MODDIR="$CHROOT/usr/lib/grub/i386-pc"
+    PKG="grub-pc-bin"
+fi
+if [ ! -d "$MODDIR" ]; then
+    echo "Guava OS: GRUB modules missing, trying to install $PKG..."
+    DEBIAN_FRONTEND=noninteractive chroot "$CHROOT" apt-get -y install "$PKG" || true
+fi
+if [ ! -d "$MODDIR" ]; then
+    echo "calamares-bootloader-config: GRUB modules are missing ($MODDIR)" >&2
+    exit 1
+fi
+
+# The grub-pc / grub-efi packages normally create these two; make sure they
+# exist so update-grub and the grubcfg module have something to work with.
+mkdir -p "$CHROOT/boot/grub" "$CHROOT/etc/default"
+if [ ! -f "$CHROOT/etc/default/grub" ] && [ -f "$CHROOT/usr/share/grub/default/grub" ]; then
+    cp "$CHROOT/usr/share/grub/default/grub" "$CHROOT/etc/default/grub"
+fi
+
+# Let GRUB find other operating systems.
+if [ -f "$CHROOT/etc/default/grub" ]; then
+    if grep -q '^GRUB_DISABLE_OS_PROBER=' "$CHROOT/etc/default/grub"; then
+        sed -i 's/^GRUB_DISABLE_OS_PROBER=.*/GRUB_DISABLE_OS_PROBER=false/' "$CHROOT/etc/default/grub"
+    elif ! grep -q '^GRUB_DISABLE_OS_PROBER=false' "$CHROOT/etc/default/grub"; then
+        printf '\nGRUB_DISABLE_OS_PROBER=false\n' >> "$CHROOT/etc/default/grub"
+    fi
+fi
+
+# Best effort: the bootloader module runs grub-mkconfig again after grub-install.
+chroot "$CHROOT" /usr/sbin/update-grub || echo 'W: update-grub failed here; it runs again after the bootloader is installed.' >&2
+exit 0
